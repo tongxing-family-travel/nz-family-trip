@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>躺著飛．紐西蘭南北島三代慢遊 12 日｜同行家旅</title>
+<meta name="claude:search" content="一個旅行社品牌的紐西蘭南北島三代同堂 12 日行程介紹網頁。內容包含路線地圖、每日行程、三代分流、天候備案、費用估算與定價，並附風景照片與出處。風格像旅展的行程型錄。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 溫暖、可靠的家族旅行型錄，對爸媽說清楚，對長輩說放心
+   IDEA: 旅展上拿到的折頁型錄：大風景照封面，翻開是路線圖與每日卡片
+   PICTURE: 米佛峽灣滿版封面；路線地圖；每天一張實景照片
+   COLOUR and TYPE: 簡報模板的大地色：暖米底、陶土紅主色、灰綠輔色、橘色點綴；Noto Sans TC
+   LAYOUT: 封面滿版 → 特色 → 地圖＋路線 → 每日卡片 → 表格區 → 出處 */
+:root{color-scheme:light dark;--bg:light-dark(#f6f2ef,#1c1815);--panel:light-dark(#fffdfb,#262019);--ink:light-dark(#22201d,#efe8e1);--mute:light-dark(#6b625a,#b3a89d);--clay:#a65a3c;--sage:light-dark(#5f7056,#9fb293);--ora:#e3924f;--line:light-dark(#e2d8cf,#3a3129)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:var(--clay)}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;margin-bottom:.4em}
+h2+p.lead{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:end;color:#fff;background:#2a2a2a url(img/milford.jpg) center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(25,18,12,.78))}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.brand{display:inline-block;font-weight:700;background:var(--clay);padding:4px 14px;border-radius:999px;font-size:15px}
+.hero h1{font-size:clamp(34px,5.6vw,68px);font-weight:900;margin:16px 0 10px;max-width:20ch}
+.hero .slogan{font-size:clamp(19px,2.2vw,26px);margin:0 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0;list-style:none}
+.facts li b{display:block;font-size:13px;font-weight:500;opacity:.8}
+.facts li{font-size:18px;font-weight:700}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);outline:2px solid var(--clay)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
+.mission{display:grid;gap:14px;margin:0}
+.mission div{background:var(--panel);border-radius:14px;padding:16px 20px}
+.mission dt{font-weight:900;color:var(--clay)}.mission dd{margin:0}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.list li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list b{color:var(--clay)}
+.feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
+.feat li{background:var(--panel);border-radius:16px;padding:22px;border-top:6px solid var(--ora)}
+.feat li:nth-child(even){border-top-color:var(--sage)}
+.feat h3{font-size:20px;margin-bottom:8px}.feat p{margin:0;color:var(--mute)}
+.mapbox img{width:100%;height:auto;border-radius:16px;display:block}
+.days{display:grid;gap:22px}
+.day{display:grid;grid-template-columns:minmax(0,340px) 1fr;background:var(--panel);border-radius:18px;overflow:hidden}
+.day img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
+.dbody{padding:20px 24px}.day.noimg{grid-template-columns:1fr}
+.dmeta{margin:0;color:var(--mute);font-size:15px}.dmeta b{color:var(--clay);font-size:18px;margin-right:6px}
+.day h3{font-size:23px;margin:4px 0 8px}
+.day dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;margin:12px 0 0;font-size:15px}
+.day dt{font-weight:700;color:var(--sage)}.day dd{margin:0}
+.note{font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--clay);color:#fff;font-weight:700}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.calc{color:var(--mute);font-size:14px}
+tfoot td{font-weight:900}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:26px}
+.price div{background:var(--panel);border-radius:16px;padding:22px}
+.price b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:900;color:var(--clay);white-space:nowrap}
+.price .hl{background:var(--clay);color:#fff}.price .hl b{color:#fff}
+.goose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.goose figure{margin:0;background:var(--panel);border-radius:16px;overflow:hidden}
+.goose img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.goose figcaption{padding:14px 18px}.goose b{display:block;font-size:19px}
+.dark{background:var(--sage);color:#fff}
+.dark .list b{color:#fff}.dark .list li{border-color:rgba(255,255,255,.3)}
+.small li{font-size:14px;margin-bottom:4px}
+footer{background:#2a211b;color:#efe8e1;text-align:center}
+footer a{color:#f2b98a}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:64px}
+@media(max-width:700px){.day{grid-template-columns:1fr}.day img{aspect-ratio:16/9;min-height:0}.list li{grid-template-columns:1fr;gap:2px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="hero band"><div class="wrap">
+  <span class="brand">同行家旅｜三代同堂家族旅行（品牌名暫定）</span>
+  <h1>躺著飛．紐西蘭南北島三代慢遊 12 日</h1>
+  <p class="slogan">走慢一點，一起走遠一點。</p>
+  <ul class="facts">
+    <li><b>出發日期</b>2027/8/17（二）– 8/28（六）</li>
+    <li><b>天數</b>12 天 10 夜</li>
+    <li><b>團型</b>6 人家族包團</li>
+    <li><b>每人售價</b>NT$176,900</li>
+  </ul>
+</div></header>
+<nav class="nav" aria-label="章節">
+  <a href="#brand">品牌</a><a href="#features">核心特色</a><a href="#route">路線</a><a href="#days">每日行程</a>
+  <a href="#care">長輩安心</a><a href="#why">為什麼 8 月</a><a href="#cost">費用估算</a><a href="#price">定價</a><a href="#market">市場比較</a><a href="#credits">資料與圖片出處</a>
+</nav>
+
+<section class="band" id="brand"><div class="wrap grid2">
+  <div><h2>同行家旅：專做三代同堂的旅行社</h2>
+  <p class="lead">我們只賣一種旅行：阿公阿嬤、爸媽、孩子一起出門，每個人都玩得開心。紐西蘭南北島是我們的旗艦商品。</p>
+  <dl class="mission"><div><dt>使命</dt><dd>讓長輩不再說「等我老了再去」：替三代家庭把遠方排成走得動的距離。</dd></div><div><dt>願景</dt><dd>成為台灣家庭想帶爸媽出國時，第一個想到的旅行社。</dd></div><div><dt>理念</dt><dd>不比景點多，比全家都玩得開心；每天都替長輩想好退路。</dd></div></dl></div>
+  <div><h2>這趟為誰設計</h2><ul class="list"><li><b>阿公 72、阿嬤 70</b><span>膝蓋不好、一位高血壓，怕冷也怕熱，需要午休與好上下車</span></li><li><b>爸爸 48、媽媽 46</b><span>出錢也做決定，重視安全、CP 值和少操心</span></li><li><b>大學生 20、高中生 16</b><span>想要好拍、好玩、有話題</span></li></ul></div>
+</div></section>
+
+<section class="band" id="features" style="padding-top:0"><div class="wrap">
+  <h2>五個核心特色</h2><p class="lead">把「長輩走不動、爸媽怕麻煩、孩子嫌無聊」三個煩惱，一次解決。</p>
+  <ul class="feat"><li><h3>6 人家族包團</h3><p>不跟 15–25 人的大團擠，全程一台車、一位司機導遊，時間跟著長輩走。</p></li><li><h3>長距離改搭飛機</h3><p>北島飛南島、皇后鎮回奧克蘭都搭國內線；米佛峽灣搭小飛機來回，不坐單趟 4 小時以上的車。</p></li><li><h3>一天一重點＋午休</h3><p>每天 1–2 個重點，下午固定留午休；每天估好長輩步行量。</p></li><li><h3>三代分流</h3><p>同一天給長輩「慢版」、給年輕人「加碼」，晚餐再會合。</p></li><li><h3>天候彈性日</h3><p>第 9、10 天可以依天氣互換；每天都有室內備案。</p></li></ul>
+</div></section>
+
+<section class="band" id="route" style="padding-top:0"><div class="wrap grid2">
+  <div class="mapbox"><img src="img/routemap.png" alt="紐西蘭南北島路線地圖：奧克蘭、哈比屯、羅托魯瓦，飛基督城，經蒂卡波、庫克山到皇后鎮，再飛回奧克蘭"></div>
+  <div><h2>路線：北島進，南島玩，飛回北島</h2>
+  <p class="lead">長距離都改搭飛機。包車每段約 2 小時內，中途一定停下休息。</p>
+  <ul class="list">
+    <li><b>北島 4 天</b><span>奧克蘭 → 哈比屯 → 羅托魯瓦（地熱、溫泉、毛利文化）</span></li>
+    <li><b>國內線</b><span>羅托魯瓦 ROT → 基督城 CHC 直飛約 1 小時 55 分</span></li>
+    <li><b>南島 6 天</b><span>基督城 → 蒂卡波 → 庫克山 → 皇后鎮，米佛峽灣搭小飛機</span></li>
+    <li><b>國內線</b><span>皇后鎮 ZQN → 奧克蘭 AKL 約 1 小時 50 分</span></li>
+    <li><b>國際線</b><span>紐航直飛 TPE ⇄ AKL 約 11 小時，去程夜班機</span></li>
+  </ul>
+  <p class="note">國際線參考 AeroRoutes 公布的 2027/9 班表：NZ078 18:35 桃園起飛、隔天 10:15 抵達奧克蘭；NZ077 10:40 起飛、17:05 抵達桃園。8 月平時每週約 3 班，實際班次日需出發前再確認。</p></div>
+</div></section>
+
+<section class="band" id="days" style="padding-top:0"><div class="wrap">
+  <h2>每日行程</h2><p class="lead">每天 1–2 個重點，下午留午休；同一天替長輩和年輕人各準備一種玩法。</p>
+  <div class="days">
+<article class="day noimg">
+  
+  <div class="dbody">
+    <p class="dmeta"><b>D1</b> 8/17（二）・台北 → 奧克蘭</p>
+    <h3>夜班機，長輩躺著飛</h3>
+    <p>紐航 NZ078 直飛奧克蘭。去程訂 1 排 Skycouch（經濟艙一排 3 席，腳踏板升起變成平面），長輩輪流躺下睡。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>機場全程輪椅協助</dd></div>
+      <div><dt>青年加碼</dt><dd>—</dd></div>
+      <div><dt>天候備案</dt><dd>—</dd></div>
+      <div><dt>住宿</dt><dd>機上</dd></div>
+    </dl>
+  </div>
+</article>
+<article class="day">
+  <img src="img/auckland.jpg" alt="從 Devonport 看奧克蘭天際線" loading="lazy">
+  <div class="dbody">
+    <p class="dmeta"><b>D2</b> 8/18（三）・奧克蘭</p>
+    <h3>落地不趕路</h3>
+    <p>上午抵達，包車司機舉牌接機，先進飯店休息。傍晚到 Mission Bay 海邊散步、吃晚餐。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>約 2,000 步，下午午休</dd></div>
+      <div><dt>青年加碼</dt><dd>天空塔夜景</dd></div>
+      <div><dt>天候備案</dt><dd>奧克蘭博物館（室內，需確認）</dd></div>
+      <div><dt>住宿</dt><dd>奧克蘭</dd></div>
+    </dl>
+  </div>
+</article>
+<article class="day">
+  <img src="img/hobbiton.jpg" alt="哈比屯水車與雙拱橋" loading="lazy">
+  <div class="dbody">
+    <p class="dmeta"><b>D3</b> 8/19（四）・哈比屯 → 羅托魯瓦</p>
+    <h3>走進哈比人的村莊</h3>
+    <p>車程約 2 小時到哈比屯，參加 Signature Tour（約 2.5 小時，最後停在綠龍酒館）；再開約 1 小時到羅托魯瓦。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>步道約 2 km 有坡，可申請高爾夫球車（限 2 人、需提早預約）</dd></div>
+      <div><dt>青年加碼</dt><dd>綠龍酒館舉杯</dd></div>
+      <div><dt>天候備案</dt><dd>全年開放（聖誕節除外）；雨天是否照常需確認</dd></div>
+      <div><dt>住宿</dt><dd>羅托魯瓦</dd></div>
+    </dl>
+  </div>
+</article>
+<article class="day">
+  <img src="img/pohutu.jpg" alt="Pōhutu 間歇泉" loading="lazy">
+  <div class="dbody">
+    <p class="dmeta"><b>D4</b> 8/20（五）・羅托魯瓦</p>
+    <h3>地熱、溫泉與毛利晚宴</h3>
+    <p>上午 Te Puia 導覽（約 90 分鐘）看 Pōhutu 間歇泉；午休後泡湖畔溫泉；晚上 Te Pō 地窯 hāngī 晚餐與哈卡表演。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>約 4,000 步，冬天泡溫泉最舒服</dd></div>
+      <div><dt>青年加碼</dt><dd>Skyline 纜車＋滑車</dd></div>
+      <div><dt>天候備案</dt><dd>溫泉雨天照泡；導覽有室內展區</dd></div>
+      <div><dt>住宿</dt><dd>羅托魯瓦</dd></div>
+    </dl>
+  </div>
+</article>
+<article class="day">
+  <img src="img/redwoods.jpg" alt="羅托魯瓦紅木林樹頂步道" loading="lazy">
+  <div class="dbody">
+    <p class="dmeta"><b>D5</b> 8/21（六）・羅托魯瓦 → 基督城</p>
+    <h3>樹頂散步，飛到南島</h3>
+    <p>上午紅木林樹頂步道（約 30–40 分鐘，全程扶手、每個平台有座椅）。中午搭國內線直飛基督城（約 1 小時 55 分），下午坐復古電車繞城。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>約 3,000 步；電車有 2 輛可載輪椅</dd></div>
+      <div><dt>青年加碼</dt><dd>植物園散步</dd></div>
+      <div><dt>天候備案</dt><dd>電車有頂棚；改去室內景點</dd></div>
+      <div><dt>住宿</dt><dd>基督城</dd></div>
+    </dl>
+  </div>
+</article>
+<article class="day">
+  <img src="img/church.jpg" alt="蒂卡波好牧羊人教堂" loading="lazy">
+  <div class="dbody">
+    <p class="dmeta"><b>D6</b> 8/22（日）・基督城 → 蒂卡波</p>
+    <h3>國際暗空保護區的星空</h3>
+    <p>車程分兩段（約 1 小時 45 分＋1 小時 15 分），中途在 Geraldine 喝咖啡。看好牧羊人教堂，午休。晚上看星空。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>長輩參加室內 Dark Sky Experience（約 45 分鐘）</dd></div>
+      <div><dt>青年加碼</dt><dd>爸媽與青年上約翰山頂觀星（約 1 小時 45 分，零下要穿羽絨）</dd></div>
+      <div><dt>天候備案</dt><dd>陰天時全家改室內星空體驗</dd></div>
+      <div><dt>住宿</dt><dd>蒂卡波</dd></div>
+    </dl>
+  </div>
+</article>
+<article class="day">
+  <img src="img/hooker.jpg" alt="庫克山國家公園胡克河谷" loading="lazy">
+  <div class="dbody">
+    <p class="dmeta"><b>D7</b> 8/23（一）・蒂卡波 → 庫克山</p>
+    <h3>紐西蘭最高峰就在窗外</h3>
+    <p>沿普卡基湖約 1 小時 15 分到庫克山村，入住 Hermitage 飯店。從飯店大窗就看得到 Aoraki／庫克山。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>希拉里爵士高山中心（室內，住客免費）＋窗景午茶</dd></div>
+      <div><dt>青年加碼</dt><dd>胡克谷步道短程來回</dd></div>
+      <div><dt>天候備案</dt><dd>希拉里中心全室內；冰河船若已開航可加購</dd></div>
+      <div><dt>住宿</dt><dd>庫克山 Hermitage</dd></div>
+    </dl>
+  </div>
+</article>
+<article class="day">
+  <img src="img/pukaki.jpg" alt="普卡基湖" loading="lazy">
+  <div class="dbody">
+    <p class="dmeta"><b>D8</b> 8/24（二）・庫克山 → 皇后鎮</p>
+    <h3>藍湖、鮭魚和水果小鎮</h3>
+    <p>全程約 3 小時 15 分，分 3 段走：普卡基湖畔鮭魚店、Cromwell 水果小鎮各停一次。下午到皇后鎮午休。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>約 2,500 步</dd></div>
+      <div><dt>青年加碼</dt><dd>湖濱散步、街頭美食</dd></div>
+      <div><dt>天候備案</dt><dd>車程日；山路若需雪鏈由司機準備</dd></div>
+      <div><dt>住宿</dt><dd>皇后鎮</dd></div>
+    </dl>
+  </div>
+</article>
+<article class="day">
+  <img src="img/earnslaw.jpg" alt="恩斯洛號蒸汽船" loading="lazy">
+  <div class="dbody">
+    <p class="dmeta"><b>D9</b> 8/25（三）・皇后鎮</p>
+    <h3>百年蒸汽船到牧場吃 BBQ</h3>
+    <p>搭 1912 年的恩斯洛號蒸汽船到瓦特峰牧場，室內吃 BBQ 午餐、看牧羊犬秀（約 3.5–4 小時）。傍晚搭 Skyline 纜車看湖景。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>約 3,000 步，用餐全在室內</dd></div>
+      <div><dt>青年加碼</dt><dd>Skyline 滑車；或加購半天初學滑雪（價格需確認）</dd></div>
+      <div><dt>天候備案</dt><dd>和 D10 互換的彈性日</dd></div>
+      <div><dt>住宿</dt><dd>皇后鎮</dd></div>
+    </dl>
+  </div>
+</article>
+<article class="day">
+  <img src="img/milford.jpg" alt="米佛峽灣與麥特峰" loading="lazy">
+  <div class="dbody">
+    <p class="dmeta"><b>D10</b> 8/26（四）・米佛峽灣</p>
+    <h3>搭小飛機飛進峽灣</h3>
+    <p>Fly-Cruise-Fly：從皇后鎮飛約 45 分鐘到米佛峽灣，遊船後再飛回，全程約 4–5 小時，不用坐冬天的山路。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>約 2,000 步，全程坐著</dd></div>
+      <div><dt>青年加碼</dt><dd>小飛機上空拍冰河與峽谷</dd></div>
+      <div><dt>天候備案</dt><dd>天候不能飛就改期；改不了全額退款，改去 Arrowtown 老街</dd></div>
+      <div><dt>住宿</dt><dd>皇后鎮</dd></div>
+    </dl>
+  </div>
+</article>
+<article class="day">
+  <img src="img/queenstown.jpg" alt="皇后鎮灣與瓦卡蒂普湖" loading="lazy">
+  <div class="dbody">
+    <p class="dmeta"><b>D11</b> 8/27（五）・皇后鎮 → 奧克蘭</p>
+    <h3>飛回北島，早點休息</h3>
+    <p>上午自由採買，下午搭國內線回奧克蘭（約 1 小時 50 分），住機場旅館。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>約 2,000 步</dd></div>
+      <div><dt>青年加碼</dt><dd>—</dd></div>
+      <div><dt>天候備案</dt><dd>—</dd></div>
+      <div><dt>住宿</dt><dd>奧克蘭機場旅館</dd></div>
+    </dl>
+  </div>
+</article>
+<article class="day">
+  <img src="img/gondola.jpg" alt="從皇后鎮纜車山頂看瓦卡蒂普湖" loading="lazy">
+  <div class="dbody">
+    <p class="dmeta"><b>D12</b> 8/28（六）・奧克蘭 → 台北</p>
+    <h3>回家</h3>
+    <p>紐航 NZ077 白天班機回台，晚上到桃園，週日在家休息。</p>
+    <dl>
+      <div><dt>長輩慢版</dt><dd>機場全程輪椅協助</dd></div>
+      <div><dt>青年加碼</dt><dd>—</dd></div>
+      <div><dt>天候備案</dt><dd>—</dd></div>
+      <div><dt>住宿</dt><dd>—</dd></div>
+    </dl>
+  </div>
+</article></div>
+</div></section>
+
+<section class="band" id="moments" style="padding-top:0"><div class="wrap">
+  <h2>三個讓人起雞皮疙瘩的時刻</h2>
+  <div class="goose"><figure><img src="img/stars.jpg" alt="蒂卡波星空與好牧羊人教堂" loading="lazy"><figcaption><b>蒂卡波的夜</b>全家抬頭，第一次一起看到南十字星和銀河。</figcaption></figure><figure><img src="img/milford2.jpg" alt="米佛峽灣" loading="lazy"><figcaption><b>飛進米佛峽灣</b>小飛機轉過山頭，峽灣和雪山一起出現在窗外。</figcaption></figure><figure><img src="img/hobbitholes.jpg" alt="哈比屯的哈比洞" loading="lazy"><figcaption><b>哈比人的家</b>孫子牽著阿公走到圓門前，在綠龍酒館一起舉杯。</figcaption></figure></div>
+</div></section>
+
+<section class="band dark" id="care"><div class="wrap grid2">
+  <div><h2>長輩安心設計</h2><p class="lead" style="color:#eef2ea">不保證完美，但每一天都替長輩想好退路。</p></div>
+  <ul class="list"><li><b>機上</b><span>去程 1 排 Skycouch 讓長輩輪流躺；訂位時申請輪椅協助，選走道座位。</span></li><li><b>保暖</b><span>8 月南島清晨可到零下：全員羽絨外套、發熱衣；高血壓長輩避免清晨冷空氣突然外出。</span></li><li><b>步行</b><span>每天估步行量，最多約 4,000 步；有坡的地方事先申請球車。</span></li><li><b>休息</b><span>每天下午固定午休；單段車程最長約 2 小時，中途一定停車。</span></li><li><b>藥品</b><span>降血壓藥多帶 3 天、分兩包；附英文處方；入境如實申報。</span></li><li><b>保險</b><span>全家投保旅平險＋不便險（含班機延誤、行程取消）。</span></li></ul>
+</div></section>
+
+<section class="band" id="why"><div class="wrap grid2">
+  <div><h2>為什麼選 2027 年 8 月</h2><ul class="list"><li><b>學生</b><span>高中 7/1 放暑假、推估 8/30 開學；8/28（六）回國，還有一個週日休息。</span></li><li><b>價格</b><span>避開 7 月紐西蘭冬假與滑雪旺季；同期大團每人約 12.7–13.4 萬，比 7 月低。</span></li><li><b>長輩</b><span>躲開台灣 8 月酷暑；紐西蘭冬天乾冷，行程改以溫泉、室內與短步行為主，並備好保暖。</span></li><li><b>訂位</b><span>距今 8 個月，符合「至少 4 個月前」的訂房原則。</span></li></ul></div>
+  <div><h2>8 月平均氣溫</h2>
+  <table><thead><tr><th>地點</th><th>平均高溫</th><th>平均低溫</th></tr></thead><tbody><tr><td>奧克蘭</td><td class=n>15.2°C</td><td class=n>8.3°C</td></tr><tr><td>羅托魯瓦</td><td class=n>12.8°C</td><td class=n>4.1°C</td></tr><tr><td>蒂卡波</td><td class=n>8.8°C</td><td class=n>-1.2°C</td></tr><tr><td>皇后鎮</td><td class=n>10.2°C</td><td class=n>0.2°C</td></tr></tbody></table>
+  <p class="note">NIWA 1991–2020 年平均值，引自 Wikipedia 各城市氣候表。南島早晚可到零下，行李要帶羽絨外套。</p></div>
+</div></section>
+
+<section class="band" id="cost" style="padding-top:0"><div class="wrap">
+  <h2>費用估算（全家 6 人）</h2>
+  <p class="lead">逐項列出算式。匯率：1 NZD = 18.01 TWD、1 USD = 33.075 TWD（臺灣銀行 2026/12/10 即期賣出）。價格為查詢當時網頁顯示（2026/12/10）；「估」的項目需實際詢價。</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>類別</th><th>項目</th><th>計算方式</th><th>新台幣</th></tr></thead>
+  <tbody><tr><td>機票</td><td>紐航直飛 TPE⇄AKL 經濟艙來回</td><td class=calc>Kayak 常見來回價上緣 US$1,223 × 6 人（8 月逐月價查無資料）</td><td class=n>242,704</td></tr><tr><td>機票</td><td>去程 Skycouch 1 排（長輩輪流躺）</td><td class=calc>本組估 NZ$600／排</td><td class=n>10,806</td></tr><tr><td>機票</td><td>國內線 羅托魯瓦 ROT→基督城 CHC</td><td class=calc>Kayak 單程均價 US$179 × 6</td><td class=n>35,523</td></tr><tr><td>機票</td><td>國內線 皇后鎮 ZQN→奧克蘭 AKL</td><td class=calc>Kayak 單程上緣 US$214 × 6</td><td class=n>42,468</td></tr><tr><td>住宿</td><td>10 晚飯店／公寓（2 房或 3 房，可住 6 人）</td><td class=calc>以 1–2 月旺季上緣保守估：奧克蘭 2 晚 NZ$900＋羅托魯瓦 2 晚 NZ$700＋基督城 NZ$354＋蒂卡波 NZ$600＋庫克山 Hermitage 2 間 NZ$1,390＋皇后鎮 3 晚 NZ$2,250</td><td class=n>111,554</td></tr><tr><td>交通</td><td>包車＋司機導遊 11 天</td><td class=calc>“From $500/天” 加 30% 估司機食宿與空車回送 → NZ$650 × 11</td><td class=n>128,772</td></tr><tr><td>門票</td><td>哈比屯 Signature Tour</td><td class=calc>成人 NZ$130 × 5＋青少年 NZ$65 × 1</td><td class=n>12,877</td></tr><tr><td>門票</td><td>Te Puia 地熱谷導覽＋Te Pō 毛利晚宴</td><td class=calc>套票 NZ$290 × 6（16 歲以成人計）</td><td class=n>31,337</td></tr><tr><td>門票</td><td>玻里尼西亞溫泉 Deluxe Lake Spa</td><td class=calc>NZ$85 × 6</td><td class=n>9,185</td></tr><tr><td>門票</td><td>紅木林樹頂步道</td><td class=calc>NZ$45 × 6</td><td class=n>4,863</td></tr><tr><td>門票</td><td>羅托魯瓦 Skyline 纜車（青年加滑車）</td><td class=calc>纜車 NZ$49 × 4＋纜車滑車 NZ$78 × 2</td><td class=n>6,340</td></tr><tr><td>門票</td><td>基督城復古電車</td><td class=calc>NZ$42 × 6</td><td class=n>4,539</td></tr><tr><td>門票</td><td>Dark Sky 約翰山頂觀星（爸媽與青年）</td><td class=calc>NZ$219 × 4</td><td class=n>15,777</td></tr><tr><td>門票</td><td>Dark Sky Experience 室內星空（全家）</td><td class=calc>NZ$59 × 6（官網標示價格適用至 2026/9/30）</td><td class=n>6,376</td></tr><tr><td>門票</td><td>皇后鎮 Skyline 纜車</td><td class=calc>NZ$69 × 6</td><td class=n>7,456</td></tr><tr><td>門票</td><td>恩斯洛號蒸汽船＋瓦特峰牧場 BBQ 午餐</td><td class=calc>NZ$185 × 6</td><td class=n>19,991</td></tr><tr><td>門票</td><td>米佛峽灣 Fly-Cruise-Fly（飛去、遊船、飛回）</td><td class=calc>NZ$764 × 6</td><td class=n>82,558</td></tr><tr><td>其他</td><td>餐費（不含已附餐的行程）</td><td class=calc>NZ$80 × 6 人 × 10 天</td><td class=n>86,448</td></tr><tr><td>其他</td><td>NZeTA（App）＋觀光保育稅 IVL</td><td class=calc>(NZ$17＋NZ$100) × 6</td><td class=n>12,643</td></tr><tr><td>其他</td><td>旅平險＋不便險</td><td class=calc>本組估 NT$3,000 × 6</td><td class=n>18,000</td></tr><tr><td>其他</td><td>台灣端機場接送來回</td><td class=calc>本組估 NT$3,000 × 2 趟</td><td class=n>6,000</td></tr></tbody>
+  <tfoot><tr><td colspan=3>小計</td><td class=n>896,217</td></tr>
+  <tr><td colspan=3>預備金 5%</td><td class=n>44,811</td></tr>
+  <tr><td colspan=3>全家 6 人成本合計（每人約 NT$156,838）</td><td class=n>941,028</td></tr></tfoot></table></div>
+</div></section>
+
+<section class="band" id="price" style="padding-top:0"><div class="wrap">
+  <h2>定價</h2>
+  <div class="price">
+    <div class="hl">每人售價<b>NT$176,900</b>全家 6 人 NT$1,061,400</div>
+    <div>旅展早鳥（前 10 個家庭）<b>NT$169,900</b>全家 6 人 NT$1,019,400</div>
+    <div>每人每天約<b>NT$14,742</b>毛利約 11.3%（早鳥約 7.7%）</div>
+  </div>
+  <div class="grid2"><div><h3 style="margin-bottom:10px">怎麼訂出來的</h3><ul class="list"><li><b>成本加成</b><span>6 人成本 NT$941,028（含 5% 預備金），加約 11% 毛利後取整數。</span></li><li><b>競爭導向</b><span>8 月大團每人 12.7–13.4 萬；我們多出的錢，買到包車、國內線和米佛小飛機。</span></li><li><b>心理定價</b><span>定在 17 萬 6,900 元，不跨過 18 萬；旅展早鳥 16 萬 9,900 元，不跨過 17 萬。</span></li></ul></div>
+  <div><h3 style="margin-bottom:10px">可加購</h3><ul class="list"><li><b>長輩一人一排 Skycouch</b><span>讓兩位長輩都能躺平，價格選位時才顯示，需詢價</span></li><li><b>華語司機導遊</b><span>改派會說華語的司機導遊，需詢價</span></li><li><b>塔斯曼冰河船</b><span>成人 NZ$219，冬季是否開航需確認</span></li><li><b>皇后鎮半天滑雪課</b><span>青年加碼，價格需確認</span></li></ul></div></div>
+</div></section>
+
+<section class="band" id="market" style="padding-top:0"><div class="wrap">
+  <h2>市場比較：我們看了 12 個旅行社網頁</h2>
+  <ul class="list" style="margin-bottom:22px"><li><b>發現 1</b><span>競品多是 10–13 天、15–25 人的大團，8 月出發每人約 12.7–13.4 萬。</span></li><li><b>發現 2</b><span>12 個網頁中，沒有一家寫出長輩友善的具體做法（步行量、午休、輪椅）。</span></li><li><b>發現 3</b><span>只有 ETSGO 用國內線「減少拉車 3.5 小時」；多數仍以長途巴士串南島。</span></li><li><b>發現 4</b><span>常見手法：早鳥折扣、送小費、得獎背書、履約保險。</span></li></ul>
+  <div class="scroll"><table class="stack"><thead><tr><th>旅行社</th><th>商品</th><th>價格（NT$，網頁顯示）</th><th>備註</th></tr></thead><tbody><tr><td>巨匠旅遊</td><td>紐航 雙皇后包羅萬象南北島 10 天</td><td>2027/8/5、8/19 來電洽詢；7/13 154,800</td><td>22 位大團，前 10 名送小費</td></tr><tr><td>巨匠新視界</td><td>螢火蟲金秋／雪舞南北島 11 天</td><td>2027/8/7、8/14 131,800；8/28 133,800</td><td>多為 15–25 位</td></tr><tr><td>尊榮 ETSGO</td><td>新一品紐西蘭 10 天（紐航）</td><td>2027/8/12、8/26 126,800</td><td>強調金旅獎、履約保險</td></tr><tr><td>山富旅遊</td><td>南北島 10–13 日</td><td>99,800–146,800 起（未標年份）</td><td>部分含小費</td></tr><tr><td>加利利旅遊</td><td>臻選系列南北島 10–13 日</td><td>195,900–265,900（未標年份）</td><td>強調觀星、三城連泊</td></tr><tr><td>旅遊家</td><td>紐玩家南北島 10–13 天</td><td>109,800–166,800 起（未標年份）</td><td>唯一提到 Skycouch 適合家庭</td></tr></tbody></table></div>
+  <p class="note">雄獅網頁拒絕自動讀取、可樂網頁未載入產品，兩家查無資料。</p>
+  <h3 style="margin:28px 0 10px">旅展怎麼賣</h3><ul class="list"><li><b>旅展現場</b><span>「阿公阿嬤試躺區」：用 3 張椅子排出 Skycouch，讓長輩實際躺躺看；牆上掛蒂卡波星空與米佛峽灣大圖。</span></li><li><b>早鳥</b><span>旅展限定前 10 個家庭每人 NT$169,900；只鎖名額與服務，機票開票後確認。</span></li><li><b>對不同角色說話</b><span>對子女：好拍好玩；對爸媽：價格透明、少操心；對長輩：躺著飛、不趕路。</span></li><li><b>360 度接觸點</b><span>旅展攤位、IG 短影音（星空與小飛機）、LINE 官方帳號大字版行程卡、說明會。</span></li><li><b>降低認知失調</b><span>行前說明會、每日行程卡、回國後寄全家相簿，讓決策者確定「這錢花得值」。</span></li></ul>
+</div></section>
+
+<section class="band" id="credits" style="padding-top:0"><div class="wrap grid2">
+  <div><h2>資料來源</h2><p class="note">查詢日期 2026/12/10。</p><ul class="small"><li><b>競品網頁</b>：永信、ETSGO、巨匠（2 頁）、雄獅、可樂、山富、加利利、鳳凰紐航專頁、ETSGO 奇遇紐西蘭、旅遊家、東南部落格（使用者提供的 12 個網址）</li><li><b>2027 團費</b>：artisan.com.tw、etsgo.com.tw、andatravel.com.tw（查詢當時網頁顯示價格）</li><li><b>台灣假期</b>：104 職場力、ETtoday、工商時報轉述人事行政總處 116 年辦公日曆表；正式以 dgpa.gov.tw 為準</li><li><b>學期</b>：教育部各級學校學生學年學期假期辦法；台師大 115 學年度行事曆</li><li><b>航班</b>：AeroRoutes（NZ 2027 年 9–10 月台北線班表）；Kayak 航線頁（票價區間、國內線票價與飛行時間）</li><li><b>景點價格</b>：hobbitontours.com、bookme.co.nz（Te Puia）、polynesianspa.co.nz、treewalk.co.nz、christchurchattractions.nz、darkskyproject.co.nz、realnz.com、skyline.co.nz、hermitage.co.nz</li><li><b>包車與住宿</b>：newzealand.com 業者刊登頁、Expedia、Booking.com、queenstownnz.co.nz（只有參考價，需實際詢價）</li><li><b>入境</b>：immigration.govt.nz（NZeTA、IVL）</li><li><b>氣候</b>：Wikipedia 各城市氣候表（引用 NIWA 1991–2020 平均值）</li><li><b>路況</b>：nzta.govt.nz（米佛公路雪崩季與雪鏈規定）</li></ul>
+  <h3 style="margin:18px 0 6px">出發前需再確認</h3><ul class="small"><li>2027 年 8 月紐航實際班次日與票價（目前用 Kayak 常見價上緣估）</li><li>Skycouch、包車、各城市 2027/8 房價：需實際詢價</li><li>Dark Sky 室內體驗 2027 年價格、塔斯曼冰河船冬季是否開航</li><li>恩斯洛號是否有冬季停航維修、哈比屯球車費用</li></ul></div>
+  <div><h2>圖片出處</h2><p class="note">照片全部來自 Wikimedia Commons，依各授權條款標示作者；部分照片經縮圖處理。</p><ul class="small"><li>米佛峽灣與麥特峰：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_12.jpg">Wikimedia Commons</a></li><li>米佛峽灣：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_14.jpg">Wikimedia Commons</a></li><li>哈比屯水車與雙拱橋：Tom Hall，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Hobbiton_mill_and_double-arched_bridge.jpg">Wikimedia Commons</a></li><li>哈比屯的哈比洞：Jackie.lck (photos · photo sets)，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Hobbit_holes_reflected_in_water.jpg">Wikimedia Commons</a></li><li>蒂卡波好牧羊人教堂：Michal Klajban，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepherd,_Lake_Tekapo,_New_Zealand_03.jpg">Wikimedia Commons</a></li><li>蒂卡波星空與好牧羊人教堂：Sky_xe，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Church_of_good_Shepherd,_lake_Tekapo,_stargazing_view_5.jpg">Wikimedia Commons</a></li><li>庫克山國家公園胡克河谷：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Valley_of_Hooker_River_02.jpg">Wikimedia Commons</a></li><li>普卡基湖：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Lake_Pukaki_24.jpg">Wikimedia Commons</a></li><li>皇后鎮灣與瓦卡蒂普湖：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Queenstown_Bay_Lake_Wakatipu_01.jpg">Wikimedia Commons</a></li><li>從皇后鎮纜車山頂看瓦卡蒂普湖：Avenue，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Lake_Wakatipu_from_Queenstown_gondola.jpg">Wikimedia Commons</a></li><li>恩斯洛號蒸汽船：Eusebius，<a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Le_TSS_Earnslaw.jpg">Wikimedia Commons</a></li><li>Pōhutu 間歇泉：Pseudopanax at English Wikipedia，<a href="https://commons.wikimedia.org/wiki/File:Pohutu_Geyser_erupting.jpg">Public domain</a>，<a href="https://commons.wikimedia.org/wiki/File:Pohutu_Geyser_erupting.jpg">Wikimedia Commons</a></li><li>羅托魯瓦紅木林樹頂步道：Panamitsu，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Redwoods_Forest_Rotorua_12.jpg">Wikimedia Commons</a></li><li>從 Devonport 看奧克蘭天際線：DXR，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Auckland_Skyline_as_seen_from_Devonport_20100128_3.jpg">Wikimedia Commons</a></li><li>紐西蘭底圖：NordNordWest，CC BY-SA 3.0，<a href="https://commons.wikimedia.org/wiki/File:New_Zealand_location_map.svg">Wikimedia Commons</a>（路線為本組繪製）</li></ul></div>
+</div></section>
+
+<footer class="band"><p>同行家旅（暫定）｜遊程設計與行銷 課堂提案｜本頁為課堂作業，非實際銷售商品</p></footer>
+</body></html>
