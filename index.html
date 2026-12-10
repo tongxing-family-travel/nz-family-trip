@@ -3,352 +3,623 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>躺著飛．紐西蘭南北島三代慢遊 12 日｜同行家旅</title>
-<meta name="claude:search" content="一個旅行社品牌的紐西蘭南北島三代同堂 12 日行程介紹網頁。內容包含路線地圖、每日行程、三代分流、天候備案、費用估算與定價，並附風景照片與出處。風格像旅展的行程型錄。">
+<title>紐西蘭南北島 12 日｜同行家旅</title>
+<meta name="description" content="這個暑假，全家去看雪山、峽灣和銀河。紐西蘭南北島 12 日家族包團，2027/8/17 出發。">
+<meta name="theme-color" content="#0f1a20">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 溫暖、可靠的家族旅行型錄，對爸媽說清楚，對長輩說放心
-   IDEA: 旅展上拿到的折頁型錄：大風景照封面，翻開是路線圖與每日卡片
-   PICTURE: 米佛峽灣滿版封面；路線地圖；每天一張實景照片
-   COLOUR and TYPE: 簡報模板的大地色：暖米底、陶土紅主色、灰綠輔色、橘色點綴；Noto Sans TC
-   LAYOUT: 封面滿版 → 特色 → 地圖＋路線 → 每日卡片 → 表格區 → 出處 */
-:root{color-scheme:light dark;--bg:light-dark(#f6f2ef,#1c1815);--panel:light-dark(#fffdfb,#262019);--ink:light-dark(#22201d,#efe8e1);--mute:light-dark(#6b625a,#b3a89d);--clay:#a65a3c;--sage:light-dark(#5f7056,#9fb293);--ora:#e3924f;--line:light-dark(#e2d8cf,#3a3129)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--ink:#1b1612;--paper:#f6f1ea;--paper2:#ece4d8;--mute:#6f655b;--clay:#b4593a;--glacier:#8fc6d4;--night:#0c141b;--deep:#10232b;--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC","Microsoft JhengHei",sans-serif;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-a{color:var(--clay)}
-.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;margin-bottom:.4em}
-h2+p.lead{color:var(--mute);margin:0 0 28px;max-width:62ch}
-.hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:end;color:#fff;background:#2a2a2a url(img/milford.jpg) center/cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(25,18,12,.78))}
-.hero .wrap{position:relative;z-index:1;width:100%}
-.brand{display:inline-block;font-weight:700;background:var(--clay);padding:4px 14px;border-radius:999px;font-size:15px}
-.hero h1{font-size:clamp(34px,5.6vw,68px);font-weight:900;margin:16px 0 10px;max-width:20ch}
-.hero .slogan{font-size:clamp(19px,2.2vw,26px);margin:0 0 22px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0;list-style:none}
-.facts li b{display:block;font-size:13px;font-weight:500;opacity:.8}
-.facts li{font-size:18px;font-weight:700}
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
-.nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:15px}
-.nav a:hover,.nav a:focus-visible{background:var(--panel);outline:2px solid var(--clay)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px;align-items:start}
-.mission{display:grid;gap:14px;margin:0}
-.mission div{background:var(--panel);border-radius:14px;padding:16px 20px}
-.mission dt{font-weight:900;color:var(--clay)}.mission dd{margin:0}
-.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.list li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.list b{color:var(--clay)}
-.feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}
-.feat li{background:var(--panel);border-radius:16px;padding:22px;border-top:6px solid var(--ora)}
-.feat li:nth-child(even){border-top-color:var(--sage)}
-.feat h3{font-size:20px;margin-bottom:8px}.feat p{margin:0;color:var(--mute)}
-.mapbox img{width:100%;height:auto;border-radius:16px;display:block}
-.days{display:grid;gap:22px}
-.day{display:grid;grid-template-columns:minmax(0,340px) 1fr;background:var(--panel);border-radius:18px;overflow:hidden}
-.day img{width:100%;height:100%;min-height:220px;object-fit:cover;display:block}
-.dbody{padding:20px 24px}.day.noimg{grid-template-columns:1fr}
-.dmeta{margin:0;color:var(--mute);font-size:15px}.dmeta b{color:var(--clay);font-size:18px;margin-right:6px}
-.day h3{font-size:23px;margin:4px 0 8px}
-.day dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px;margin:12px 0 0;font-size:15px}
-.day dt{font-weight:700;color:var(--sage)}.day dd{margin:0}
-.note{font-size:14px;color:var(--mute)}
-table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:15px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:var(--clay);color:#fff;font-weight:700}
-td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-td.calc{color:var(--mute);font-size:14px}
-tfoot td{font-weight:900}
-.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-bottom:26px}
-.price div{background:var(--panel);border-radius:16px;padding:22px}
-.price b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:900;color:var(--clay);white-space:nowrap}
-.price .hl{background:var(--clay);color:#fff}.price .hl b{color:#fff}
-.goose{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.goose figure{margin:0;background:var(--panel);border-radius:16px;overflow:hidden}
-.goose img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
-.goose figcaption{padding:14px 18px}.goose b{display:block;font-size:19px}
-.dark{background:var(--sage);color:#fff}
-.dark .list b{color:#fff}.dark .list li{border-color:rgba(255,255,255,.3)}
-.small li{font-size:14px;margin-bottom:4px}
-footer{background:#2a211b;color:#efe8e1;text-align:center}
-footer a{color:#f2b98a}
-.scroll{overflow-x:auto}
-html{scroll-padding-top:64px}
-@media(max-width:700px){.day{grid-template-columns:1fr}.day img{aspect-ratio:16/9;min-height:0}.list li{grid-template-columns:1fr;gap:2px}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.eyebrow{font:700 13px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--clay);margin:0 0 18px}
+.h2{font:900 clamp(32px,5vw,60px)/1.15 var(--serif);margin-bottom:22px}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:36em;margin:0}
+section{position:relative}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* ---------- 導覽 ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);color:#fff;transition:background .4s,color .4s,padding .4s}
+.topbar.solid{background:rgba(246,241,234,.92);backdrop-filter:blur(10px);color:var(--ink);padding-block:8px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.logo{font:900 20px/1.2 var(--serif);text-decoration:none}
+.logo small{display:block;font:500 11px/1.4 var(--sans);letter-spacing:.08em;opacity:.8}
+.topbar nav{display:flex;gap:4px}
+.topbar nav a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:999px}
+.topbar nav a:hover{background:rgba(127,127,127,.18)}
+@media(max-width:760px){.topbar nav{display:none}}
+/* ---------- 主視覺 ---------- */
+.hero{min-height:100svh;position:relative;overflow:hidden;color:#fff;background:var(--night);display:flex;align-items:flex-end}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 9s linear}
+.slide.on img{transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,16,.45) 0%,rgba(8,12,16,0) 30%,rgba(8,12,16,.15) 55%,rgba(8,12,16,.82) 100%)}
+.hero .in{position:relative;z-index:2;width:100%;padding:110px max(5vw,18px) clamp(56px,9vh,90px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;max-width:1400px;margin:0 auto}
+.hero h1{font:900 clamp(40px,7.4vw,104px)/1.08 var(--serif);letter-spacing:.01em}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.5em);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero .sub{margin:20px 0 0;font-size:clamp(15px,1.5vw,19px);letter-spacing:.06em;opacity:0;animation:up 1s 1.3s forwards}
+.count{display:inline-flex;align-items:baseline;gap:8px;margin-top:22px;padding:8px 18px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:15px;opacity:0;animation:up 1s 1.6s forwards}
+.count b{font:900 26px/1 var(--serif);color:#ffd9b8}
+.caption{position:absolute;z-index:2;right:14px;top:74px;font-size:11px;opacity:.75;max-width:60vw;text-align:right}
+.scrollhint{position:absolute;z-index:2;left:50%;bottom:16px;width:22px;height:36px;border:2px solid rgba(255,255,255,.7);border-radius:12px;transform:translateX(-50%)}
+.scrollhint::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sh 1.8s infinite}
+@keyframes sh{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* 登機證 */
+.pass{width:340px;color:var(--ink);background:#fbf7f1;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.4);overflow:hidden;opacity:0;animation:up 1.2s 1.9s forwards;transform-style:preserve-3d;transition:transform .2s}
+.pass .ph{background:var(--clay);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;font:700 12px/1.4 var(--sans);letter-spacing:.14em}
+.pass .pr{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 6px}
+.pass .code{font:900 40px/1 var(--serif)}.pass .city{font-size:12px;color:var(--mute)}
+.pass .plane{flex:1;height:2px;margin:0 12px;background:repeating-linear-gradient(90deg,var(--mute) 0 6px,transparent 6px 11px);position:relative}
+.pass .plane::after{content:"✈";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);background:#fbf7f1;padding:0 6px;color:var(--clay);font-size:18px}
+.pass dl{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px;margin:0;padding:10px 20px 16px;border-bottom:2px dashed #d9cfc2}
+.pass dt{font-size:10px;letter-spacing:.12em;color:var(--mute)}.pass dd{margin:0;font-weight:700;font-size:15px}
+.pass .pf{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 16px}
+.pass .pf b{font:900 22px/1 var(--serif);color:var(--clay)}
+.bars{height:30px;width:110px;background:repeating-linear-gradient(90deg,#1b1612 0 2px,transparent 2px 4px,#1b1612 4px 5px,transparent 5px 8px)}
+@media(max-width:1000px){.hero .in{grid-template-columns:1fr}.pass{display:none}.caption{top:auto;bottom:4px;right:8px}}
+/* ---------- 跑馬燈 ---------- */
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:16px 0;font:600 clamp(18px,2.2vw,26px)/1 var(--serif)}
+.marquee div{display:inline-block;animation:mq 40s linear infinite}
+.marquee span{margin:0 26px}.marquee i{font-style:normal;color:var(--clay)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ---------- 為什麼 ---------- */
+.why{padding:clamp(80px,12vw,150px) 0 60px}
+.why .top2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:56px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #d8cdbf;border-bottom:1px solid #d8cdbf}
+.nums div{padding:26px 18px;border-right:1px solid #d8cdbf}.nums div:last-child{border-right:0}
+.nums b{display:block;font:900 clamp(44px,6vw,80px)/1 var(--serif);color:var(--clay)}
+.nums span{font-size:15px;color:var(--mute)}
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:56px}
+.feat{position:relative}
+.feat .ix{font:900 15px/1 var(--serif);color:var(--clay)}
+.feat h3{font:900 24px/1.3 var(--serif);margin:10px 0 8px}
+.feat p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.why .top2{grid-template-columns:1fr;gap:18px}.nums{grid-template-columns:repeat(2,1fr)}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:1px solid #d8cdbf}.feats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.feats{grid-template-columns:1fr}}
+/* ---------- 旅程（捲動地圖） ---------- */
+.journey{background:var(--deep);color:#eef3f2}
+.jhead{padding:110px 0 40px}
+.jhead .eyebrow{color:var(--glacier)}.jhead .lead{color:#b9cbcc}
+.jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:0 max(5vw,18px);max-width:1400px;margin:0 auto}
+.mapcol{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.mapbox{position:relative;width:100%;max-height:92svh;aspect-ratio:1200/1250}
+.mapbox svg{width:100%;height:100%;overflow:visible}
+.daytag{position:absolute;right:0;bottom:6%;text-align:right;font:900 clamp(42px,5vw,72px)/1 var(--serif);color:#fff}
+.daytag small{display:block;font:500 15px/1.6 var(--sans);color:var(--glacier);letter-spacing:.06em;margin-top:8px}
+.daytag .of{font-size:.4em;color:#7f9aa0;margin-left:6px}
+.pin circle{fill:#10232b;stroke:#c9d9d9;stroke-width:3;transition:all .4s}
+.pin text{fill:#9fb5b8;font:700 34px var(--sans);transition:fill .4s;paint-order:stroke;stroke:#10232b;stroke-width:6px}
+.pin.on circle{fill:var(--clay);stroke:#fff;r:13}
+.pin.on text{fill:#fff}
+.marker{filter:drop-shadow(0 0 14px rgba(255,190,140,.9))}
+.chs{padding:10vh 0 30vh}
+.ch{background:#162f38;border-radius:20px;overflow:hidden;margin:0 0 22vh;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.ch figure{margin:0;aspect-ratio:16/10;overflow:hidden}
+.ch img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.ch.in img{transform:scale(1)}
+.ph-fly{height:100%;display:flex;align-items:center;justify-content:center;gap:16px;background:linear-gradient(135deg,#1d3d48,#0d1c22);font:900 44px var(--serif)}
+.ph-fly i{width:140px;height:2px;background:repeating-linear-gradient(90deg,var(--glacier) 0 8px,transparent 8px 14px);position:relative}
+.ph-fly i::after{content:"✈";position:absolute;left:0;top:-15px;font-size:24px;font-style:normal;color:#ffd9b8;animation:fly 3s ease-in-out infinite}
+@keyframes fly{to{left:calc(100% - 24px)}}
+.chb{padding:22px 26px 26px}
+.chd{display:flex;gap:14px;align-items:baseline;margin:0 0 6px;color:var(--glacier);font-size:14px}
+.chd b{font:900 18px/1 var(--serif);color:#ffd9b8;letter-spacing:.08em}
+.ch h3{font:900 clamp(24px,2.4vw,30px)/1.3 var(--serif);color:#fff;margin-bottom:10px}
+.ch p{margin:0 0 12px;color:#cddbdb;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 12px;padding:0}
+.chips li{border:1px solid rgba(143,198,212,.5);color:var(--glacier);border-radius:999px;padding:0 10px;font-size:13.5px}
+.extra b{display:inline-block;background:var(--clay);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px;font-size:13px}
+.stay{font-size:13.5px!important;color:#8fa9ad!important;margin:0!important}
+@media(max-width:860px){.jgrid{grid-template-columns:1fr;gap:0}.mapcol{top:62px;height:40svh;z-index:3;background:var(--deep);justify-content:center}.mapbox{height:100%;width:auto;max-height:none}.daytag{font-size:28px;bottom:4%}.daytag small{font-size:12px}.chs{padding-top:4vh}.ch{margin-bottom:14vh}}
+/* ---------- 星空 ---------- */
+.night{min-height:120svh;background:#060a12;color:#fff;display:grid;place-items:center;overflow:hidden;text-align:center}
+.night .bg{position:absolute;inset:0;background:url(img/stars.jpg) center/cover;opacity:.35;transform:scale(1.1)}
+.night canvas{position:absolute;inset:0;width:100%;height:100%}
+.night .in{position:relative;z-index:2;padding:0 6vw;max-width:900px}
+.night .eyebrow{color:#ffd9b8}
+.night h2{font:900 clamp(38px,6.6vw,92px)/1.15 var(--serif);text-shadow:0 0 40px rgba(120,160,255,.35)}
+.night p{color:#c9d2e6;font-size:clamp(16px,1.6vw,20px);max-width:32em;margin:22px auto 0}
+.night .credit{position:absolute;z-index:2;right:12px;bottom:8px;font-size:11px;color:#8c96aa;margin:0}
+/* ---------- 心動時刻橫向 ---------- */
+.reel{background:var(--paper)}
+.reel .sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-top:56px}
+.reel .wrap{width:100%}
+.track{display:flex;gap:26px;padding:0 max(5vw,18px);will-change:transform}
+.card{flex:none;width:clamp(260px,30vw,420px);margin:0;position:relative;border-radius:18px;overflow:hidden;color:#fff;box-shadow:0 20px 40px rgba(60,40,20,.18)}
+.card:nth-child(even){margin-top:40px}
+.card img{width:100%;height:min(54svh,520px);object-fit:cover;transition:transform .8s}
+.card:hover img{transform:scale(1.05)}
+.card figcaption{position:absolute;inset:auto 0 0 0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(10,8,6,.8));font-size:15px}
+.card b{display:block;font:900 26px/1.2 var(--serif)}
+.reel.static .sticky{position:static;height:auto;padding:80px 0}
+.reel.static .track{overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px}
+.reel.static .card{scroll-snap-align:center;margin-top:0;width:78vw}.reel.static .card img{height:auto;aspect-ratio:3/4}
+/* ---------- 天候翻牌 ---------- */
+.plan{padding:clamp(90px,12vw,150px) 0 80px}
+.flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.flip{all:unset;cursor:pointer;perspective:1200px;height:190px;display:block}
+.flip:focus-visible .fi{outline:3px solid var(--clay);outline-offset:4px;border-radius:16px}
+.fi{position:relative;display:block;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip[aria-pressed=true] .fi{transform:rotateY(180deg)}
+@media(hover:hover){.flip:hover .fi{transform:rotateY(180deg)}}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.ff{background:#fff;border:1px solid #e2d8cc}
+.fb{background:var(--deep);color:#fff;transform:rotateY(180deg)}
+.ff em,.fb em{font-style:normal;font-size:13px;letter-spacing:.1em;color:var(--clay)}.fb em{color:var(--glacier)}
+.ff b,.fb b{font:900 22px/1.35 var(--serif)}.fb b{font-size:19px}
+.ff small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.flips{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.flips{grid-template-columns:1fr}.flip{height:160px}}
+/* 氣候 */
+.climate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:90px;align-items:center}
+.clist{list-style:none;margin:0;padding:0}
+.clist li{display:grid;grid-template-columns:5em 1fr 8.5em;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #e0d6c9}
+.cn{font-weight:700}.cv{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.bar{position:relative;height:10px;background:#e6ddd1;border-radius:5px}
+.bar i{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#7fb6cc,#e8a77b);left:calc((var(--lo) + 5) / 25 * 100%);width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.climate.in .bar i{width:calc((var(--hi) - var(--lo)) / 25 * 100%)}
+.pack{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:18px 0 0;padding:0}
+.pack li{background:#fff;border:1px solid #e2d8cc;border-radius:999px;padding:6px 16px;font-size:15px}
+@media(max-width:860px){.climate{grid-template-columns:1fr}.clist li{grid-template-columns:4.5em 1fr 7.5em}}
+/* ---------- 價格 ---------- */
+.price{background:var(--ink);color:var(--paper);padding:clamp(90px,12vw,150px) 0}
+.price .eyebrow{color:#ffb48a}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.ticket{background:var(--paper);color:var(--ink);border-radius:22px;padding:34px;position:relative;overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:var(--ink);top:calc(62% - 17px)}
+.ticket::before{left:-17px}.ticket::after{right:-17px}
+.ticket .lab{font-size:14px;color:var(--mute);margin:0}
+.ticket .amt{font:900 clamp(36px,3.9vw,58px)/1 var(--serif);white-space:nowrap;color:var(--clay);margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.ticket .amt small{font:500 18px var(--sans);color:var(--mute)}
+.ticket .fam{margin:0 0 22px;color:var(--mute)}
+.early{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:2px dashed #d6cbbd;padding-top:22px;margin-top:6px}
+.early b{font:900 30px/1 var(--serif)}
+.badge{display:inline-block;background:var(--clay);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(180,89,58,.18)}}
+.dates{margin:22px 0 0;font-size:15px;color:var(--mute)}
+.inc h3{font:900 24px/1.3 var(--serif);margin:0 0 14px}
+.ck{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.ck li{position:relative;padding-left:28px;font-size:15.5px;color:#e5ddd2}
+.ck li::before{content:"✓";position:absolute;left:0;color:#ffb48a;font-weight:900}
+.ck.no li::before{content:"–";color:#8a8178}
+.addl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+.addl li{font-size:15px;color:#c9c0b4}.addl b{display:block;color:#fff}
+.price .note{color:#a39a8f;font-size:13.5px}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}.ck,.addl{grid-template-columns:1fr}}
+/* ---------- 報名 ---------- */
+.steps{padding:clamp(90px,12vw,140px) 0 70px}
+.stp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px;counter-reset:s}
+.stp div{background:#fff;border-radius:18px;padding:26px;border:1px solid #e2d8cc}
+.stp div::before{counter-increment:s;content:"0" counter(s);font:900 44px/1 var(--serif);color:var(--clay);display:block;margin-bottom:12px}
+.stp h3{font:900 22px/1.3 var(--serif);margin-bottom:6px}.stp p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:800px){.stp{grid-template-columns:1fr}}
+/* FAQ */
+.faq{padding:30px 0 110px}
+.faq details{border-bottom:1px solid #dcd1c3}
+.faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font:900 clamp(18px,2vw,22px)/1.4 var(--serif);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:16px;font:400 30px/1 var(--sans);color:var(--clay);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:var(--mute);max-width:52em}
+/* 頁尾 */
+footer{background:#0c0a08;color:#b7ada2;padding:70px 0 120px;font-size:14px}
+footer .brand{font:900 30px/1.2 var(--serif);color:#fff}
+footer .slogan{color:#ffb48a;font:600 18px/1.6 var(--serif);margin:6px 0 26px}
+footer details{border-top:1px solid #2c2620;padding:12px 0}
+footer summary{cursor:pointer;color:#e8dfd4;font-weight:700}
+footer ul{padding-left:18px;margin:10px 0}
+footer a{color:#ffb48a}
+/* 底部購買列 */
+.buybar{position:fixed;z-index:50;left:50%;bottom:16px;transform:translate(-50%,160%);transition:transform .5s cubic-bezier(.2,.7,.2,1);display:flex;align-items:center;gap:18px;background:rgba(27,22,18,.94);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 14px 40px rgba(0,0,0,.35);white-space:nowrap}
+.buybar.show{transform:translate(-50%,0)}
+.buybar span{font-size:14px;color:#cfc5b9}.buybar b{color:#fff;font:900 18px var(--serif)}
+.buybar a{background:var(--clay);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 20px}
+@media(max-width:560px){.buybar{left:12px;right:12px;transform:translateY(160%);justify-content:space-between;padding-left:18px}.buybar.show{transform:none}.buybar .hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero h1 .w,.hero .sub,.count,.pass{opacity:1!important;transform:none!important}.slide img{transform:none!important}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="hero band"><div class="wrap">
-  <span class="brand">同行家旅｜三代同堂家族旅行（品牌名暫定）</span>
-  <h1>躺著飛．紐西蘭南北島三代慢遊 12 日</h1>
-  <p class="slogan">走慢一點，一起走遠一點。</p>
-  <ul class="facts">
-    <li><b>出發日期</b>2027/8/17（二）– 8/28（六）</li>
-    <li><b>天數</b>12 天 10 夜</li>
-    <li><b>團型</b>6 人家族包團</li>
-    <li><b>每人售價</b>NT$176,900</li>
-  </ul>
-</div></header>
-<nav class="nav" aria-label="章節">
-  <a href="#brand">品牌</a><a href="#features">核心特色</a><a href="#route">路線</a><a href="#days">每日行程</a>
-  <a href="#care">長輩安心</a><a href="#why">為什麼 8 月</a><a href="#cost">費用估算</a><a href="#price">定價</a><a href="#market">市場比較</a><a href="#credits">資料與圖片出處</a>
-</nav>
+<header class="topbar" id="topbar">
+  <a class="logo" href="#top">同行家旅<small>走慢一點，一起走遠一點。</small></a>
+  <nav aria-label="章節"><a href="#journey">12 天旅程</a><a href="#moments">心動時刻</a><a href="#plan">安心準備</a><a href="#price">價格</a><a href="#faq">常見問題</a></nav>
+</header>
 
-<section class="band" id="brand"><div class="wrap grid2">
-  <div><h2>同行家旅：專做三代同堂的旅行社</h2>
-  <p class="lead">我們只賣一種旅行：阿公阿嬤、爸媽、孩子一起出門，每個人都玩得開心。紐西蘭南北島是我們的旗艦商品。</p>
-  <dl class="mission"><div><dt>使命</dt><dd>讓長輩不再說「等我老了再去」：替三代家庭把遠方排成走得動的距離。</dd></div><div><dt>願景</dt><dd>成為台灣家庭想帶爸媽出國時，第一個想到的旅行社。</dd></div><div><dt>理念</dt><dd>不比景點多，比全家都玩得開心；每天都替長輩想好退路。</dd></div></dl></div>
-  <div><h2>這趟為誰設計</h2><ul class="list"><li><b>阿公 72、阿嬤 70</b><span>膝蓋不好、一位高血壓，怕冷也怕熱，需要午休與好上下車</span></li><li><b>爸爸 48、媽媽 46</b><span>出錢也做決定，重視安全、CP 值和少操心</span></li><li><b>大學生 20、高中生 16</b><span>想要好拍、好玩、有話題</span></li></ul></div>
+<section class="hero" id="top">
+  <div class="slide on" data-cap="米佛峽灣與麥特峰｜Krzysztof Golik｜CC BY-SA 4.0｜Wikimedia Commons"><img src="img/milford.jpg" alt="米佛峽灣與麥特峰"></div>
+  <div class="slide" data-cap="庫克山國家公園胡克河谷｜Krzysztof Golik｜CC BY-SA 4.0｜Wikimedia Commons"><img src="img/hooker.jpg" alt="庫克山國家公園胡克河谷" loading="lazy"></div>
+  <div class="slide" data-cap="蒂卡波好牧羊人教堂｜Michal Klajban｜CC BY-SA 4.0｜Wikimedia Commons"><img src="img/church.jpg" alt="蒂卡波好牧羊人教堂" loading="lazy"></div>
+  <div class="slide" data-cap="哈比屯水車與雙拱橋｜Tom Hall｜CC BY 2.0｜Wikimedia Commons"><img src="img/hobbiton.jpg" alt="哈比屯水車與雙拱橋" loading="lazy"></div>
+  <p class="caption" id="cap">米佛峽灣與麥特峰｜Krzysztof Golik｜CC BY-SA 4.0｜Wikimedia Commons</p>
+  <div class="in">
+    <div>
+      <p class="eyebrow" style="color:#ffd9b8">紐西蘭南北島 12 日・家族包團</p>
+      <h1><span class="w" style="animation-delay:.2s">這個暑假，</span><br><span class="w" style="animation-delay:.5s">全家去看</span><span class="w" style="animation-delay:.75s">雪山、峽灣</span><br><span class="w" style="animation-delay:1s">和銀河。</span></h1>
+      <p class="sub">2027.8.17 – 8.28　｜　紐西蘭航空直飛　｜　6 人一台車</p>
+      <p class="count">距離出發還有 <b id="days">—</b> 天</p>
+    </div>
+    <div class="pass" id="pass" aria-label="登機證樣式的行程摘要">
+      <div class="ph"><span>BOARDING PASS</span><span>同行家旅</span></div>
+      <div class="pr"><div><div class="code">TPE</div><div class="city">台北桃園</div></div><div class="plane"></div><div style="text-align:right"><div class="code">AKL</div><div class="city">奧克蘭</div></div></div>
+      <dl><div><dt>FLIGHT</dt><dd>NZ078</dd></div><div><dt>DATE</dt><dd>17 AUG 27</dd></div><div><dt>SEAT</dt><dd>Skycouch</dd></div>
+          <div><dt>DAYS</dt><dd>12</dd></div><div><dt>PAX</dt><dd>6</dd></div><div><dt>CLASS</dt><dd>家族包團</dd></div></dl>
+      <div class="pf"><div><span style="font-size:11px;color:var(--mute);letter-spacing:.1em">每人</span><br><b>NT$176,900</b></div><div class="bars"></div></div>
+    </div>
+  </div>
+  <div class="scrollhint" aria-hidden="true"></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div><span>米佛峽灣</span><i>✦</i><span>蒂卡波星空</span><i>✦</i><span>哈比屯</span><i>✦</i><span>庫克山</span><i>✦</i><span>羅托魯瓦地熱</span><i>✦</i><span>恩斯洛號蒸汽船</span><i>✦</i><span>普卡基湖</span><i>✦</i><span>皇后鎮</span><i>✦</i><span>米佛峽灣</span><i>✦</i><span>蒂卡波星空</span><i>✦</i><span>哈比屯</span><i>✦</i><span>庫克山</span><i>✦</i><span>羅托魯瓦地熱</span><i>✦</i><span>恩斯洛號蒸汽船</span><i>✦</i><span>普卡基湖</span><i>✦</i><span>皇后鎮</span><i>✦</i></div></div>
+
+<section class="why" id="why"><div class="wrap">
+  <div class="top2">
+    <div class="rv"><p class="eyebrow">Why this trip</p><h2 class="h2">把長途車程換成飛機，<br>把時間留給風景。</h2></div>
+    <p class="lead rv">南北島一次走完，卻不必每天坐車好幾個小時。北島看地熱和哈比屯，南島看星空、雪山與峽灣；長距離用飛的，一天只排 1–2 個重點。</p>
+  </div>
+  <div class="nums rv" id="nums">
+    <div><b data-n="12">0</b><span>天 10 夜，南北島一次走完</span></div>
+    <div><b data-n="2">0</b><span>段國內線，跨越南北島</span></div>
+    <div><b data-n="45">0</b><span>分鐘小飛機，飛進米佛峽灣</span></div>
+    <div><b data-n="6">0</b><span>人一台車＋一位司機導遊</span></div>
+  </div>
+  <div class="feats">
+    <div class="feat rv"><span class="ix">01</span><h3>全家一台車</h3><p>全程只有你們一家人。什麼時候出發、在哪裡多停一下，由你們決定。</p></div>
+    <div class="feat rv" style="transition-delay:.1s"><span class="ix">02</span><h3>用飛的跨南北島</h3><p>北島飛南島、皇后鎮飛回奧克蘭；米佛峽灣搭小飛機來回，冬天不必走山路。</p></div>
+    <div class="feat rv" style="transition-delay:.2s"><span class="ix">03</span><h3>一天 1–2 個重點</h3><p>早上出門玩、下午回飯店休息，晚上還有力氣抬頭看星星。</p></div>
+    <div class="feat rv" style="transition-delay:.3s"><span class="ix">04</span><h3>同一天兩種玩法</h3><p>想衝的人搭纜車、上山頂觀星；想放鬆的人泡溫泉、喝咖啡，晚餐再會合。</p></div>
+  </div>
 </div></section>
 
-<section class="band" id="features" style="padding-top:0"><div class="wrap">
-  <h2>五個核心特色</h2><p class="lead">把「長輩走不動、爸媽怕麻煩、孩子嫌無聊」三個煩惱，一次解決。</p>
-  <ul class="feat"><li><h3>6 人家族包團</h3><p>不跟 15–25 人的大團擠，全程一台車、一位司機導遊，時間跟著長輩走。</p></li><li><h3>長距離改搭飛機</h3><p>北島飛南島、皇后鎮回奧克蘭都搭國內線；米佛峽灣搭小飛機來回，不坐單趟 4 小時以上的車。</p></li><li><h3>一天一重點＋午休</h3><p>每天 1–2 個重點，下午固定留午休；每天估好長輩步行量。</p></li><li><h3>三代分流</h3><p>同一天給長輩「慢版」、給年輕人「加碼」，晚餐再會合。</p></li><li><h3>天候彈性日</h3><p>第 9、10 天可以依天氣互換；每天都有室內備案。</p></li></ul>
-</div></section>
-
-<section class="band" id="route" style="padding-top:0"><div class="wrap grid2">
-  <div class="mapbox"><img src="img/routemap.png" alt="紐西蘭南北島路線地圖：奧克蘭、哈比屯、羅托魯瓦，飛基督城，經蒂卡波、庫克山到皇后鎮，再飛回奧克蘭"></div>
-  <div><h2>路線：北島進，南島玩，飛回北島</h2>
-  <p class="lead">長距離都改搭飛機。包車每段約 2 小時內，中途一定停下休息。</p>
-  <ul class="list">
-    <li><b>北島 4 天</b><span>奧克蘭 → 哈比屯 → 羅托魯瓦（地熱、溫泉、毛利文化）</span></li>
-    <li><b>國內線</b><span>羅托魯瓦 ROT → 基督城 CHC 直飛約 1 小時 55 分</span></li>
-    <li><b>南島 6 天</b><span>基督城 → 蒂卡波 → 庫克山 → 皇后鎮，米佛峽灣搭小飛機</span></li>
-    <li><b>國內線</b><span>皇后鎮 ZQN → 奧克蘭 AKL 約 1 小時 50 分</span></li>
-    <li><b>國際線</b><span>紐航直飛 TPE ⇄ AKL 約 11 小時，去程夜班機</span></li>
-  </ul>
-  <p class="note">國際線參考 AeroRoutes 公布的 2027/9 班表：NZ078 18:35 桃園起飛、隔天 10:15 抵達奧克蘭；NZ077 10:40 起飛、17:05 抵達桃園。8 月平時每週約 3 班，實際班次日需出發前再確認。</p></div>
-</div></section>
-
-<section class="band" id="days" style="padding-top:0"><div class="wrap">
-  <h2>每日行程</h2><p class="lead">每天 1–2 個重點，下午留午休；同一天替長輩和年輕人各準備一種玩法。</p>
-  <div class="days">
-<article class="day noimg">
-  
-  <div class="dbody">
-    <p class="dmeta"><b>D1</b> 8/17（二）・台北 → 奧克蘭</p>
-    <h3>夜班機，長輩躺著飛</h3>
-    <p>紐航 NZ078 直飛奧克蘭。去程訂 1 排 Skycouch（經濟艙一排 3 席，腳踏板升起變成平面），長輩輪流躺下睡。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>機場全程輪椅協助</dd></div>
-      <div><dt>青年加碼</dt><dd>—</dd></div>
-      <div><dt>天候備案</dt><dd>—</dd></div>
-      <div><dt>住宿</dt><dd>機上</dd></div>
-    </dl>
+<section class="journey" id="journey">
+  <div class="wrap jhead"><p class="eyebrow">12 days, 2 islands</p><h2 class="h2 rv">跟著地圖，走一遍這 12 天</h2><p class="lead rv">往下捲動，路線會在左邊的地圖上一段一段畫出來。實線是包車，虛線是搭飛機。</p></div>
+  <div class="jgrid">
+    <div class="mapcol"><div class="mapbox" id="mapbox">
+      <div class="daytag" id="daytag">DAY 01<span class="of">/ 12</span><small id="dayplace">桃園 → 奧克蘭</small></div>
+      <svg viewBox="0 0 1200 1250" role="img" aria-label="紐西蘭南北島路線地圖：奧克蘭、哈比屯、羅托魯瓦，飛到基督城，經蒂卡波、庫克山到皇后鎮與米佛峽灣，再飛回奧克蘭">
+        <image href="img/nzmap.png" width="1200" height="1250" opacity=".92"/>
+        <defs><mask id="reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1250"><path id="mpath" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/></mask></defs>
+        <path id="ghost" fill="none" stroke="#c9b9a2" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+        <g id="route" mask="url(#reveal)"></g>
+        <g id="pins"></g>
+        <g id="marker" class="marker"><circle r="22" fill="rgba(255,190,140,.35)"/><circle r="11" fill="#ffd9b8" stroke="#b4593a" stroke-width="4"/></g>
+      </svg>
+    </div></div>
+    <div class="chs" id="chs">
+<article class="ch rv" data-stop="0" data-day="1" data-place="桃園 → 奧克蘭">
+  <figure><div class="ph-fly"><span>TPE</span><i></i><span>AKL</span></div></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 01</b><span>8/17（二）</span></p>
+    <h3>夜班機直飛奧克蘭</h3>
+    <p>傍晚從桃園起飛，搭紐西蘭航空 NZ078 直飛奧克蘭。去程含 1 排 Skycouch：經濟艙一排 3 席的腳踏板升起，變成可以躺的平面，全家輪流躺下睡一覺。</p>
+    
+    
+    <p class="stay">住宿｜機上</p>
   </div>
 </article>
-<article class="day">
-  <img src="img/auckland.jpg" alt="從 Devonport 看奧克蘭天際線" loading="lazy">
-  <div class="dbody">
-    <p class="dmeta"><b>D2</b> 8/18（三）・奧克蘭</p>
+<article class="ch rv" data-stop="0" data-day="2" data-place="奧克蘭">
+  <figure><img src="img/auckland.jpg" alt="從 Devonport 看奧克蘭天際線" loading="lazy"></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 02</b><span>8/18（三）</span></p>
     <h3>落地不趕路</h3>
     <p>上午抵達，包車司機舉牌接機，先進飯店休息。傍晚到 Mission Bay 海邊散步、吃晚餐。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>約 2,000 步，下午午休</dd></div>
-      <div><dt>青年加碼</dt><dd>天空塔夜景</dd></div>
-      <div><dt>天候備案</dt><dd>奧克蘭博物館（室內，需確認）</dd></div>
-      <div><dt>住宿</dt><dd>奧克蘭</dd></div>
-    </dl>
+    <ul class="chips"><li>Mission Bay</li></ul>
+    <p class="extra"><b>加碼</b>天空塔夜景</p>
+    <p class="stay">住宿｜奧克蘭</p>
   </div>
 </article>
-<article class="day">
-  <img src="img/hobbiton.jpg" alt="哈比屯水車與雙拱橋" loading="lazy">
-  <div class="dbody">
-    <p class="dmeta"><b>D3</b> 8/19（四）・哈比屯 → 羅托魯瓦</p>
+<article class="ch rv" data-stop="2" data-day="3" data-place="哈比屯 → 羅托魯瓦">
+  <figure><img src="img/hobbiton.jpg" alt="哈比屯水車與雙拱橋" loading="lazy"></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 03</b><span>8/19（四）</span></p>
     <h3>走進哈比人的村莊</h3>
     <p>車程約 2 小時到哈比屯，參加 Signature Tour（約 2.5 小時，最後停在綠龍酒館）；再開約 1 小時到羅托魯瓦。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>步道約 2 km 有坡，可申請高爾夫球車（限 2 人、需提早預約）</dd></div>
-      <div><dt>青年加碼</dt><dd>綠龍酒館舉杯</dd></div>
-      <div><dt>天候備案</dt><dd>全年開放（聖誕節除外）；雨天是否照常需確認</dd></div>
-      <div><dt>住宿</dt><dd>羅托魯瓦</dd></div>
-    </dl>
+    <ul class="chips"><li>哈比屯電影場景</li><li>綠龍酒館</li></ul>
+    <p class="extra"><b>加碼</b>綠龍酒館舉杯</p>
+    <p class="stay">住宿｜羅托魯瓦</p>
   </div>
 </article>
-<article class="day">
-  <img src="img/pohutu.jpg" alt="Pōhutu 間歇泉" loading="lazy">
-  <div class="dbody">
-    <p class="dmeta"><b>D4</b> 8/20（五）・羅托魯瓦</p>
+<article class="ch rv" data-stop="2" data-day="4" data-place="羅托魯瓦">
+  <figure><img src="img/pohutu.jpg" alt="Pōhutu 間歇泉" loading="lazy"></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 04</b><span>8/20（五）</span></p>
     <h3>地熱、溫泉與毛利晚宴</h3>
     <p>上午 Te Puia 導覽（約 90 分鐘）看 Pōhutu 間歇泉；午休後泡湖畔溫泉；晚上 Te Pō 地窯 hāngī 晚餐與哈卡表演。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>約 4,000 步，冬天泡溫泉最舒服</dd></div>
-      <div><dt>青年加碼</dt><dd>Skyline 纜車＋滑車</dd></div>
-      <div><dt>天候備案</dt><dd>溫泉雨天照泡；導覽有室內展區</dd></div>
-      <div><dt>住宿</dt><dd>羅托魯瓦</dd></div>
-    </dl>
+    <ul class="chips"><li>Te Puia 地熱谷</li><li>湖畔溫泉</li><li>毛利 hāngī 晚宴</li></ul>
+    <p class="extra"><b>加碼</b>Skyline 纜車＋滑車</p>
+    <p class="stay">住宿｜羅托魯瓦</p>
   </div>
 </article>
-<article class="day">
-  <img src="img/redwoods.jpg" alt="羅托魯瓦紅木林樹頂步道" loading="lazy">
-  <div class="dbody">
-    <p class="dmeta"><b>D5</b> 8/21（六）・羅托魯瓦 → 基督城</p>
+<article class="ch rv" data-stop="3" data-day="5" data-place="羅托魯瓦 → 基督城">
+  <figure><img src="img/redwoods.jpg" alt="羅托魯瓦紅木林樹頂步道" loading="lazy"></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 05</b><span>8/21（六）</span></p>
     <h3>樹頂散步，飛到南島</h3>
     <p>上午紅木林樹頂步道（約 30–40 分鐘，全程扶手、每個平台有座椅）。中午搭國內線直飛基督城（約 1 小時 55 分），下午坐復古電車繞城。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>約 3,000 步；電車有 2 輛可載輪椅</dd></div>
-      <div><dt>青年加碼</dt><dd>植物園散步</dd></div>
-      <div><dt>天候備案</dt><dd>電車有頂棚；改去室內景點</dd></div>
-      <div><dt>住宿</dt><dd>基督城</dd></div>
-    </dl>
+    <ul class="chips"><li>紅木林樹頂步道</li><li>國內線</li><li>復古電車</li></ul>
+    <p class="extra"><b>加碼</b>植物園散步</p>
+    <p class="stay">住宿｜基督城</p>
   </div>
 </article>
-<article class="day">
-  <img src="img/church.jpg" alt="蒂卡波好牧羊人教堂" loading="lazy">
-  <div class="dbody">
-    <p class="dmeta"><b>D6</b> 8/22（日）・基督城 → 蒂卡波</p>
+<article class="ch rv" data-stop="4" data-day="6" data-place="基督城 → 蒂卡波">
+  <figure><img src="img/church.jpg" alt="蒂卡波好牧羊人教堂" loading="lazy"></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 06</b><span>8/22（日）</span></p>
     <h3>國際暗空保護區的星空</h3>
     <p>車程分兩段（約 1 小時 45 分＋1 小時 15 分），中途在 Geraldine 喝咖啡。看好牧羊人教堂，午休。晚上看星空。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>長輩參加室內 Dark Sky Experience（約 45 分鐘）</dd></div>
-      <div><dt>青年加碼</dt><dd>爸媽與青年上約翰山頂觀星（約 1 小時 45 分，零下要穿羽絨）</dd></div>
-      <div><dt>天候備案</dt><dd>陰天時全家改室內星空體驗</dd></div>
-      <div><dt>住宿</dt><dd>蒂卡波</dd></div>
-    </dl>
+    <ul class="chips"><li>好牧羊人教堂</li><li>星空</li></ul>
+    <p class="extra"><b>加碼</b>爸媽與青年上約翰山頂觀星（約 1 小時 45 分，零下要穿羽絨）</p>
+    <p class="stay">住宿｜蒂卡波</p>
   </div>
 </article>
-<article class="day">
-  <img src="img/hooker.jpg" alt="庫克山國家公園胡克河谷" loading="lazy">
-  <div class="dbody">
-    <p class="dmeta"><b>D7</b> 8/23（一）・蒂卡波 → 庫克山</p>
+<article class="ch rv" data-stop="5" data-day="7" data-place="蒂卡波 → 庫克山">
+  <figure><img src="img/hooker.jpg" alt="庫克山國家公園胡克河谷" loading="lazy"></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 07</b><span>8/23（一）</span></p>
     <h3>紐西蘭最高峰就在窗外</h3>
     <p>沿普卡基湖約 1 小時 15 分到庫克山村，入住 Hermitage 飯店。從飯店大窗就看得到 Aoraki／庫克山。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>希拉里爵士高山中心（室內，住客免費）＋窗景午茶</dd></div>
-      <div><dt>青年加碼</dt><dd>胡克谷步道短程來回</dd></div>
-      <div><dt>天候備案</dt><dd>希拉里中心全室內；冰河船若已開航可加購</dd></div>
-      <div><dt>住宿</dt><dd>庫克山 Hermitage</dd></div>
-    </dl>
+    <ul class="chips"><li>Aoraki／庫克山</li><li>希拉里爵士高山中心</li></ul>
+    <p class="extra"><b>加碼</b>胡克谷步道短程來回</p>
+    <p class="stay">住宿｜庫克山 Hermitage</p>
   </div>
 </article>
-<article class="day">
-  <img src="img/pukaki.jpg" alt="普卡基湖" loading="lazy">
-  <div class="dbody">
-    <p class="dmeta"><b>D8</b> 8/24（二）・庫克山 → 皇后鎮</p>
+<article class="ch rv" data-stop="6" data-day="8" data-place="庫克山 → 皇后鎮">
+  <figure><img src="img/pukaki.jpg" alt="普卡基湖" loading="lazy"></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 08</b><span>8/24（二）</span></p>
     <h3>藍湖、鮭魚和水果小鎮</h3>
     <p>全程約 3 小時 15 分，分 3 段走：普卡基湖畔鮭魚店、Cromwell 水果小鎮各停一次。下午到皇后鎮午休。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>約 2,500 步</dd></div>
-      <div><dt>青年加碼</dt><dd>湖濱散步、街頭美食</dd></div>
-      <div><dt>天候備案</dt><dd>車程日；山路若需雪鏈由司機準備</dd></div>
-      <div><dt>住宿</dt><dd>皇后鎮</dd></div>
-    </dl>
+    <ul class="chips"><li>普卡基湖</li><li>Cromwell</li></ul>
+    <p class="extra"><b>加碼</b>湖濱散步、街頭美食</p>
+    <p class="stay">住宿｜皇后鎮</p>
   </div>
 </article>
-<article class="day">
-  <img src="img/earnslaw.jpg" alt="恩斯洛號蒸汽船" loading="lazy">
-  <div class="dbody">
-    <p class="dmeta"><b>D9</b> 8/25（三）・皇后鎮</p>
+<article class="ch rv" data-stop="6" data-day="9" data-place="皇后鎮">
+  <figure><img src="img/earnslaw.jpg" alt="恩斯洛號蒸汽船" loading="lazy"></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 09</b><span>8/25（三）</span></p>
     <h3>百年蒸汽船到牧場吃 BBQ</h3>
     <p>搭 1912 年的恩斯洛號蒸汽船到瓦特峰牧場，室內吃 BBQ 午餐、看牧羊犬秀（約 3.5–4 小時）。傍晚搭 Skyline 纜車看湖景。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>約 3,000 步，用餐全在室內</dd></div>
-      <div><dt>青年加碼</dt><dd>Skyline 滑車；或加購半天初學滑雪（價格需確認）</dd></div>
-      <div><dt>天候備案</dt><dd>和 D10 互換的彈性日</dd></div>
-      <div><dt>住宿</dt><dd>皇后鎮</dd></div>
-    </dl>
+    <ul class="chips"><li>恩斯洛號蒸汽船</li><li>瓦特峰牧場</li><li>Skyline 纜車</li></ul>
+    <p class="extra"><b>加碼</b>Skyline 滑車；或加購半天初學滑雪（價格需確認）</p>
+    <p class="stay">住宿｜皇后鎮</p>
   </div>
 </article>
-<article class="day">
-  <img src="img/milford.jpg" alt="米佛峽灣與麥特峰" loading="lazy">
-  <div class="dbody">
-    <p class="dmeta"><b>D10</b> 8/26（四）・米佛峽灣</p>
+<article class="ch rv" data-stop="7" data-day="10" data-place="米佛峽灣">
+  <figure><img src="img/milford.jpg" alt="米佛峽灣與麥特峰" loading="lazy"></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 10</b><span>8/26（四）</span></p>
     <h3>搭小飛機飛進峽灣</h3>
     <p>Fly-Cruise-Fly：從皇后鎮飛約 45 分鐘到米佛峽灣，遊船後再飛回，全程約 4–5 小時，不用坐冬天的山路。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>約 2,000 步，全程坐著</dd></div>
-      <div><dt>青年加碼</dt><dd>小飛機上空拍冰河與峽谷</dd></div>
-      <div><dt>天候備案</dt><dd>天候不能飛就改期；改不了全額退款，改去 Arrowtown 老街</dd></div>
-      <div><dt>住宿</dt><dd>皇后鎮</dd></div>
-    </dl>
+    <ul class="chips"><li>小飛機</li><li>峽灣遊船</li></ul>
+    <p class="extra"><b>加碼</b>小飛機上空拍冰河與峽谷</p>
+    <p class="stay">住宿｜皇后鎮</p>
   </div>
 </article>
-<article class="day">
-  <img src="img/queenstown.jpg" alt="皇后鎮灣與瓦卡蒂普湖" loading="lazy">
-  <div class="dbody">
-    <p class="dmeta"><b>D11</b> 8/27（五）・皇后鎮 → 奧克蘭</p>
+<article class="ch rv" data-stop="9" data-day="11" data-place="皇后鎮 → 奧克蘭">
+  <figure><img src="img/queenstown.jpg" alt="皇后鎮灣與瓦卡蒂普湖" loading="lazy"></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 11</b><span>8/27（五）</span></p>
     <h3>飛回北島，早點休息</h3>
     <p>上午自由採買，下午搭國內線回奧克蘭（約 1 小時 50 分），住機場旅館。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>約 2,000 步</dd></div>
-      <div><dt>青年加碼</dt><dd>—</dd></div>
-      <div><dt>天候備案</dt><dd>—</dd></div>
-      <div><dt>住宿</dt><dd>奧克蘭機場旅館</dd></div>
-    </dl>
+    <ul class="chips"><li>國內線</li></ul>
+    
+    <p class="stay">住宿｜奧克蘭機場旅館</p>
   </div>
 </article>
-<article class="day">
-  <img src="img/gondola.jpg" alt="從皇后鎮纜車山頂看瓦卡蒂普湖" loading="lazy">
-  <div class="dbody">
-    <p class="dmeta"><b>D12</b> 8/28（六）・奧克蘭 → 台北</p>
+<article class="ch rv" data-stop="9" data-day="12" data-place="奧克蘭 → 桃園">
+  <figure><img src="img/gondola.jpg" alt="從皇后鎮纜車山頂看瓦卡蒂普湖" loading="lazy"></figure>
+  <div class="chb">
+    <p class="chd"><b>DAY 12</b><span>8/28（六）</span></p>
     <h3>回家</h3>
     <p>紐航 NZ077 白天班機回台，晚上到桃園，週日在家休息。</p>
-    <dl>
-      <div><dt>長輩慢版</dt><dd>機場全程輪椅協助</dd></div>
-      <div><dt>青年加碼</dt><dd>—</dd></div>
-      <div><dt>天候備案</dt><dd>—</dd></div>
-      <div><dt>住宿</dt><dd>—</dd></div>
-    </dl>
+    <ul class="chips"><li>NZ077</li></ul>
+    
+    <p class="stay">住宿｜—</p>
   </div>
 </article></div>
-</div></section>
-
-<section class="band" id="moments" style="padding-top:0"><div class="wrap">
-  <h2>三個讓人起雞皮疙瘩的時刻</h2>
-  <div class="goose"><figure><img src="img/stars.jpg" alt="蒂卡波星空與好牧羊人教堂" loading="lazy"><figcaption><b>蒂卡波的夜</b>全家抬頭，第一次一起看到南十字星和銀河。</figcaption></figure><figure><img src="img/milford2.jpg" alt="米佛峽灣" loading="lazy"><figcaption><b>飛進米佛峽灣</b>小飛機轉過山頭，峽灣和雪山一起出現在窗外。</figcaption></figure><figure><img src="img/hobbitholes.jpg" alt="哈比屯的哈比洞" loading="lazy"><figcaption><b>哈比人的家</b>孫子牽著阿公走到圓門前，在綠龍酒館一起舉杯。</figcaption></figure></div>
-</div></section>
-
-<section class="band dark" id="care"><div class="wrap grid2">
-  <div><h2>長輩安心設計</h2><p class="lead" style="color:#eef2ea">不保證完美，但每一天都替長輩想好退路。</p></div>
-  <ul class="list"><li><b>機上</b><span>去程 1 排 Skycouch 讓長輩輪流躺；訂位時申請輪椅協助，選走道座位。</span></li><li><b>保暖</b><span>8 月南島清晨可到零下：全員羽絨外套、發熱衣；高血壓長輩避免清晨冷空氣突然外出。</span></li><li><b>步行</b><span>每天估步行量，最多約 4,000 步；有坡的地方事先申請球車。</span></li><li><b>休息</b><span>每天下午固定午休；單段車程最長約 2 小時，中途一定停車。</span></li><li><b>藥品</b><span>降血壓藥多帶 3 天、分兩包；附英文處方；入境如實申報。</span></li><li><b>保險</b><span>全家投保旅平險＋不便險（含班機延誤、行程取消）。</span></li></ul>
-</div></section>
-
-<section class="band" id="why"><div class="wrap grid2">
-  <div><h2>為什麼選 2027 年 8 月</h2><ul class="list"><li><b>學生</b><span>高中 7/1 放暑假、推估 8/30 開學；8/28（六）回國，還有一個週日休息。</span></li><li><b>價格</b><span>避開 7 月紐西蘭冬假與滑雪旺季；同期大團每人約 12.7–13.4 萬，比 7 月低。</span></li><li><b>長輩</b><span>躲開台灣 8 月酷暑；紐西蘭冬天乾冷，行程改以溫泉、室內與短步行為主，並備好保暖。</span></li><li><b>訂位</b><span>距今 8 個月，符合「至少 4 個月前」的訂房原則。</span></li></ul></div>
-  <div><h2>8 月平均氣溫</h2>
-  <table><thead><tr><th>地點</th><th>平均高溫</th><th>平均低溫</th></tr></thead><tbody><tr><td>奧克蘭</td><td class=n>15.2°C</td><td class=n>8.3°C</td></tr><tr><td>羅托魯瓦</td><td class=n>12.8°C</td><td class=n>4.1°C</td></tr><tr><td>蒂卡波</td><td class=n>8.8°C</td><td class=n>-1.2°C</td></tr><tr><td>皇后鎮</td><td class=n>10.2°C</td><td class=n>0.2°C</td></tr></tbody></table>
-  <p class="note">NIWA 1991–2020 年平均值，引自 Wikipedia 各城市氣候表。南島早晚可到零下，行李要帶羽絨外套。</p></div>
-</div></section>
-
-<section class="band" id="cost" style="padding-top:0"><div class="wrap">
-  <h2>費用估算（全家 6 人）</h2>
-  <p class="lead">逐項列出算式。匯率：1 NZD = 18.01 TWD、1 USD = 33.075 TWD（臺灣銀行 2026/12/10 即期賣出）。價格為查詢當時網頁顯示（2026/12/10）；「估」的項目需實際詢價。</p>
-  <div class="scroll"><table class="stack"><thead><tr><th>類別</th><th>項目</th><th>計算方式</th><th>新台幣</th></tr></thead>
-  <tbody><tr><td>機票</td><td>紐航直飛 TPE⇄AKL 經濟艙來回</td><td class=calc>Kayak 常見來回價上緣 US$1,223 × 6 人（8 月逐月價查無資料）</td><td class=n>242,704</td></tr><tr><td>機票</td><td>去程 Skycouch 1 排（長輩輪流躺）</td><td class=calc>本組估 NZ$600／排</td><td class=n>10,806</td></tr><tr><td>機票</td><td>國內線 羅托魯瓦 ROT→基督城 CHC</td><td class=calc>Kayak 單程均價 US$179 × 6</td><td class=n>35,523</td></tr><tr><td>機票</td><td>國內線 皇后鎮 ZQN→奧克蘭 AKL</td><td class=calc>Kayak 單程上緣 US$214 × 6</td><td class=n>42,468</td></tr><tr><td>住宿</td><td>10 晚飯店／公寓（2 房或 3 房，可住 6 人）</td><td class=calc>以 1–2 月旺季上緣保守估：奧克蘭 2 晚 NZ$900＋羅托魯瓦 2 晚 NZ$700＋基督城 NZ$354＋蒂卡波 NZ$600＋庫克山 Hermitage 2 間 NZ$1,390＋皇后鎮 3 晚 NZ$2,250</td><td class=n>111,554</td></tr><tr><td>交通</td><td>包車＋司機導遊 11 天</td><td class=calc>“From $500/天” 加 30% 估司機食宿與空車回送 → NZ$650 × 11</td><td class=n>128,772</td></tr><tr><td>門票</td><td>哈比屯 Signature Tour</td><td class=calc>成人 NZ$130 × 5＋青少年 NZ$65 × 1</td><td class=n>12,877</td></tr><tr><td>門票</td><td>Te Puia 地熱谷導覽＋Te Pō 毛利晚宴</td><td class=calc>套票 NZ$290 × 6（16 歲以成人計）</td><td class=n>31,337</td></tr><tr><td>門票</td><td>玻里尼西亞溫泉 Deluxe Lake Spa</td><td class=calc>NZ$85 × 6</td><td class=n>9,185</td></tr><tr><td>門票</td><td>紅木林樹頂步道</td><td class=calc>NZ$45 × 6</td><td class=n>4,863</td></tr><tr><td>門票</td><td>羅托魯瓦 Skyline 纜車（青年加滑車）</td><td class=calc>纜車 NZ$49 × 4＋纜車滑車 NZ$78 × 2</td><td class=n>6,340</td></tr><tr><td>門票</td><td>基督城復古電車</td><td class=calc>NZ$42 × 6</td><td class=n>4,539</td></tr><tr><td>門票</td><td>Dark Sky 約翰山頂觀星（爸媽與青年）</td><td class=calc>NZ$219 × 4</td><td class=n>15,777</td></tr><tr><td>門票</td><td>Dark Sky Experience 室內星空（全家）</td><td class=calc>NZ$59 × 6（官網標示價格適用至 2026/9/30）</td><td class=n>6,376</td></tr><tr><td>門票</td><td>皇后鎮 Skyline 纜車</td><td class=calc>NZ$69 × 6</td><td class=n>7,456</td></tr><tr><td>門票</td><td>恩斯洛號蒸汽船＋瓦特峰牧場 BBQ 午餐</td><td class=calc>NZ$185 × 6</td><td class=n>19,991</td></tr><tr><td>門票</td><td>米佛峽灣 Fly-Cruise-Fly（飛去、遊船、飛回）</td><td class=calc>NZ$764 × 6</td><td class=n>82,558</td></tr><tr><td>其他</td><td>餐費（不含已附餐的行程）</td><td class=calc>NZ$80 × 6 人 × 10 天</td><td class=n>86,448</td></tr><tr><td>其他</td><td>NZeTA（App）＋觀光保育稅 IVL</td><td class=calc>(NZ$17＋NZ$100) × 6</td><td class=n>12,643</td></tr><tr><td>其他</td><td>旅平險＋不便險</td><td class=calc>本組估 NT$3,000 × 6</td><td class=n>18,000</td></tr><tr><td>其他</td><td>台灣端機場接送來回</td><td class=calc>本組估 NT$3,000 × 2 趟</td><td class=n>6,000</td></tr></tbody>
-  <tfoot><tr><td colspan=3>小計</td><td class=n>896,217</td></tr>
-  <tr><td colspan=3>預備金 5%</td><td class=n>44,811</td></tr>
-  <tr><td colspan=3>全家 6 人成本合計（每人約 NT$156,838）</td><td class=n>941,028</td></tr></tfoot></table></div>
-</div></section>
-
-<section class="band" id="price" style="padding-top:0"><div class="wrap">
-  <h2>定價</h2>
-  <div class="price">
-    <div class="hl">每人售價<b>NT$176,900</b>全家 6 人 NT$1,061,400</div>
-    <div>旅展早鳥（前 10 個家庭）<b>NT$169,900</b>全家 6 人 NT$1,019,400</div>
-    <div>每人每天約<b>NT$14,742</b>毛利約 11.3%（早鳥約 7.7%）</div>
   </div>
-  <div class="grid2"><div><h3 style="margin-bottom:10px">怎麼訂出來的</h3><ul class="list"><li><b>成本加成</b><span>6 人成本 NT$941,028（含 5% 預備金），加約 11% 毛利後取整數。</span></li><li><b>競爭導向</b><span>8 月大團每人 12.7–13.4 萬；我們多出的錢，買到包車、國內線和米佛小飛機。</span></li><li><b>心理定價</b><span>定在 17 萬 6,900 元，不跨過 18 萬；旅展早鳥 16 萬 9,900 元，不跨過 17 萬。</span></li></ul></div>
-  <div><h3 style="margin-bottom:10px">可加購</h3><ul class="list"><li><b>長輩一人一排 Skycouch</b><span>讓兩位長輩都能躺平，價格選位時才顯示，需詢價</span></li><li><b>華語司機導遊</b><span>改派會說華語的司機導遊，需詢價</span></li><li><b>塔斯曼冰河船</b><span>成人 NZ$219，冬季是否開航需確認</span></li><li><b>皇后鎮半天滑雪課</b><span>青年加碼，價格需確認</span></li></ul></div></div>
+  <p class="wrap" style="font-size:11px;color:#7f9aa0;margin:0;padding-bottom:30px">地圖底圖：NordNordWest／Wikimedia Commons（CC BY-SA 3.0），本組重新上色並繪製路線，依同授權釋出。</p>
+</section>
+
+<section class="night" id="night">
+  <div class="bg" id="nightbg"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="in rv">
+    <p class="eyebrow">Day 06 · Lake Tekapo</p>
+    <h2>第 6 天晚上，<br>抬頭就是銀河。</h2>
+    <p>蒂卡波位在 Aoraki Mackenzie 國際暗空保護區，鎮上的燈光有管制，晴朗的夜裡能看到南十字星和銀河。想上山的人參加約翰山頂觀星，想待在溫暖室內的人參加室內星空體驗。</p>
+  </div>
+  <p class="credit">蒂卡波星空與好牧羊人教堂｜Sky_xe｜CC BY-SA 4.0｜Wikimedia Commons</p>
+</section>
+
+<section class="reel" id="moments">
+  <div class="sticky">
+    <div class="wrap"><p class="eyebrow">Moments</p><h2 class="h2" style="margin-bottom:34px">這 12 天，你會看到的風景</h2></div>
+    <div class="track" id="track"><figure class="card"><img src="img/milford2.jpg" alt="米佛峽灣" loading="lazy"><figcaption><b>米佛峽灣</b>小飛機轉過山頭，峽灣就在腳下</figcaption></figure><figure class="card"><img src="img/hobbitholes.jpg" alt="哈比屯的哈比洞" loading="lazy"><figcaption><b>哈比屯</b>圓門、花園和倒映在水裡的小屋</figcaption></figure><figure class="card"><img src="img/pohutu.jpg" alt="Pōhutu 間歇泉" loading="lazy"><figcaption><b>羅托魯瓦</b>地底冒出的蒸氣與間歇泉</figcaption></figure><figure class="card"><img src="img/church.jpg" alt="蒂卡波好牧羊人教堂" loading="lazy"><figcaption><b>蒂卡波</b>湖畔的好牧羊人教堂</figcaption></figure><figure class="card"><img src="img/pukaki.jpg" alt="普卡基湖" loading="lazy"><figcaption><b>普卡基湖</b>一路往南的冰河藍</figcaption></figure><figure class="card"><img src="img/hooker.jpg" alt="庫克山國家公園胡克河谷" loading="lazy"><figcaption><b>庫克山</b>紐西蘭最高峰就在窗外</figcaption></figure><figure class="card"><img src="img/earnslaw.jpg" alt="恩斯洛號蒸汽船" loading="lazy"><figcaption><b>瓦卡蒂普湖</b>1912 年的蒸汽船還在湖上航行</figcaption></figure><figure class="card"><img src="img/gondola.jpg" alt="從皇后鎮纜車山頂看瓦卡蒂普湖" loading="lazy"><figcaption><b>皇后鎮</b>搭纜車看整座湖與山</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="plan" id="plan"><div class="wrap">
+  <p class="eyebrow">Plan B, always</p>
+  <h2 class="h2 rv">下雨也不擔心，<br>每一天都準備好 B 計畫。</h2>
+  <p class="lead rv">8 月是紐西蘭的冬天，天氣變化大。我們把每個戶外行程都配好室內或改期的方案，把卡片翻過來看看。</p>
+  <div class="flips"><button class="flip rv" type="button" aria-pressed="false"><span class="fi"><span class="ff"><em>D2・原本</em><b>Mission Bay 海邊散步</b><small>點一下看雨天方案</small></span><span class="fb"><em>D2・天氣不好時</em><b>奧克蘭博物館（室內，需確認）</b></span></span></button><button class="flip rv" type="button" aria-pressed="false"><span class="fi"><span class="ff"><em>D4・原本</em><b>地熱谷導覽</b><small>點一下看雨天方案</small></span><span class="fb"><em>D4・天氣不好時</em><b>室內展區；溫泉下雨照樣泡</b></span></span></button><button class="flip rv" type="button" aria-pressed="false"><span class="fi"><span class="ff"><em>D5・原本</em><b>復古電車</b><small>點一下看雨天方案</small></span><span class="fb"><em>D5・天氣不好時</em><b>電車有頂棚，或改室內景點</b></span></span></button><button class="flip rv" type="button" aria-pressed="false"><span class="fi"><span class="ff"><em>D6・原本</em><b>山頂觀星</b><small>點一下看雨天方案</small></span><span class="fb"><em>D6・天氣不好時</em><b>改室內星空體驗</b></span></span></button><button class="flip rv" type="button" aria-pressed="false"><span class="fi"><span class="ff"><em>D7・原本</em><b>胡克谷步道</b><small>點一下看雨天方案</small></span><span class="fb"><em>D7・天氣不好時</em><b>希拉里爵士高山中心（室內）</b></span></span></button><button class="flip rv" type="button" aria-pressed="false"><span class="fi"><span class="ff"><em>D10・原本</em><b>米佛峽灣小飛機</b><small>點一下看雨天方案</small></span><span class="fb"><em>D10・天氣不好時</em><b>和 D9 互換，天晴那天先飛；取消依業者規定改期或退款</b></span></span></button></div>
+
+  <div class="climate rv" id="climate">
+    <div><p class="eyebrow">August in New Zealand</p><h2 class="h2" style="font-size:clamp(28px,3.6vw,44px)">8 月的紐西蘭，<br>是適合泡溫泉的冬天。</h2>
+      <p class="lead">北島溫和，南島清晨可能到零下。帶對衣服，冬天的紐西蘭天空特別清透。</p>
+      <ul class="pack"><li>羽絨外套</li><li>發熱衣</li><li>手套、毛帽</li><li>防滑好走的鞋</li><li>泳衣（溫泉用）</li></ul></div>
+    <div><ul class="clist"><li><span class="cn">奧克蘭</span><span class="bar"><i style="--lo:8.3;--hi:15.2"></i></span><span class="cv">8.3° ～ 15.2°C</span></li><li><span class="cn">羅托魯瓦</span><span class="bar"><i style="--lo:4.1;--hi:12.8"></i></span><span class="cv">4.1° ～ 12.8°C</span></li><li><span class="cn">蒂卡波</span><span class="bar"><i style="--lo:-1.2;--hi:8.8"></i></span><span class="cv">-1.2° ～ 8.8°C</span></li><li><span class="cn">皇后鎮</span><span class="bar"><i style="--lo:0.2;--hi:10.2"></i></span><span class="cv">0.2° ～ 10.2°C</span></li></ul><p style="font-size:13px;color:var(--mute);margin-top:10px">8 月平均低溫～高溫，NIWA 1991–2020 平均值（引自 Wikipedia）。</p></div>
+  </div>
 </div></section>
 
-<section class="band" id="market" style="padding-top:0"><div class="wrap">
-  <h2>市場比較：我們看了 12 個旅行社網頁</h2>
-  <ul class="list" style="margin-bottom:22px"><li><b>發現 1</b><span>競品多是 10–13 天、15–25 人的大團，8 月出發每人約 12.7–13.4 萬。</span></li><li><b>發現 2</b><span>12 個網頁中，沒有一家寫出長輩友善的具體做法（步行量、午休、輪椅）。</span></li><li><b>發現 3</b><span>只有 ETSGO 用國內線「減少拉車 3.5 小時」；多數仍以長途巴士串南島。</span></li><li><b>發現 4</b><span>常見手法：早鳥折扣、送小費、得獎背書、履約保險。</span></li></ul>
-  <div class="scroll"><table class="stack"><thead><tr><th>旅行社</th><th>商品</th><th>價格（NT$，網頁顯示）</th><th>備註</th></tr></thead><tbody><tr><td>巨匠旅遊</td><td>紐航 雙皇后包羅萬象南北島 10 天</td><td>2027/8/5、8/19 來電洽詢；7/13 154,800</td><td>22 位大團，前 10 名送小費</td></tr><tr><td>巨匠新視界</td><td>螢火蟲金秋／雪舞南北島 11 天</td><td>2027/8/7、8/14 131,800；8/28 133,800</td><td>多為 15–25 位</td></tr><tr><td>尊榮 ETSGO</td><td>新一品紐西蘭 10 天（紐航）</td><td>2027/8/12、8/26 126,800</td><td>強調金旅獎、履約保險</td></tr><tr><td>山富旅遊</td><td>南北島 10–13 日</td><td>99,800–146,800 起（未標年份）</td><td>部分含小費</td></tr><tr><td>加利利旅遊</td><td>臻選系列南北島 10–13 日</td><td>195,900–265,900（未標年份）</td><td>強調觀星、三城連泊</td></tr><tr><td>旅遊家</td><td>紐玩家南北島 10–13 天</td><td>109,800–166,800 起（未標年份）</td><td>唯一提到 Skycouch 適合家庭</td></tr></tbody></table></div>
-  <p class="note">雄獅網頁拒絕自動讀取、可樂網頁未載入產品，兩家查無資料。</p>
-  <h3 style="margin:28px 0 10px">旅展怎麼賣</h3><ul class="list"><li><b>旅展現場</b><span>「阿公阿嬤試躺區」：用 3 張椅子排出 Skycouch，讓長輩實際躺躺看；牆上掛蒂卡波星空與米佛峽灣大圖。</span></li><li><b>早鳥</b><span>旅展限定前 10 個家庭每人 NT$169,900；只鎖名額與服務，機票開票後確認。</span></li><li><b>對不同角色說話</b><span>對子女：好拍好玩；對爸媽：價格透明、少操心；對長輩：躺著飛、不趕路。</span></li><li><b>360 度接觸點</b><span>旅展攤位、IG 短影音（星空與小飛機）、LINE 官方帳號大字版行程卡、說明會。</span></li><li><b>降低認知失調</b><span>行前說明會、每日行程卡、回國後寄全家相簿，讓決策者確定「這錢花得值」。</span></li></ul>
+<section class="price" id="price"><div class="wrap">
+  <p class="eyebrow">Price</p>
+  <h2 class="h2 rv" style="margin-bottom:44px">一個價格，<br>包含整趟旅程。</h2>
+  <div class="pgrid">
+    <div class="ticket rv">
+      <p class="lab">每人售價</p>
+      <p class="amt">NT$176,900</p>
+      <p class="fam">全家 6 人 NT$1,061,400</p>
+      <div class="early"><div><span class="badge">旅展早鳥</span><br><span style="font-size:14px;color:var(--mute)">限旅展前 10 個家庭</span></div><b>NT$169,900</b></div>
+      <p class="dates">出發　2027/8/17（二）<br>回程　2027/8/28（六）</p>
+    </div>
+    <div class="inc rv">
+      <h3>費用包含</h3><ul class="ck"><li>紐西蘭航空 TPE ⇄ AKL 經濟艙來回，去程含 1 排 Skycouch</li><li>國內線 2 段：羅托魯瓦 → 基督城、皇后鎮 → 奧克蘭</li><li>10 晚住宿，2–3 房公寓或飯店（含庫克山 Hermitage 2 晚）</li><li>全程包車與司機導遊 11 天</li><li>米佛峽灣 Fly-Cruise-Fly 小飛機＋遊船</li><li>哈比屯、Te Puia＋毛利晚宴、溫泉、樹頂步道、纜車、電車、星空體驗、蒸汽船＋牧場午餐</li><li>餐費（每人每天 NZ$80 額度）</li><li>NZeTA 電子旅行授權與觀光保育稅 IVL</li><li>旅平險＋不便險</li><li>台灣端機場接送來回</li></ul>
+      <h3 style="margin-top:34px">費用不含</h3><ul class="ck no"><li>護照辦理費用</li><li>個人消費與購物</li><li>司機導遊小費（依個人意願）</li><li>加購項目</li></ul>
+      <h3 style="margin-top:34px">想多玩一點（加購）</h3><ul class="addl"><li><b>塔斯曼冰河船</b><span>成人 NZ$219，冬季是否開航需確認</span></li><li><b>皇后鎮半天滑雪課</b><span>價格需確認</span></li><li><b>第 2 排 Skycouch</b><span>需詢價</span></li><li><b>華語司機導遊</b><span>需詢價</span></li></ul>
+      <p class="note" style="margin-top:22px">價格以 6 人同行計算，依 2026/12/10 查詢的機票、住宿與門票估算；機位與房間尚未實際預訂，以出發前確認為準。</p>
+    </div>
+  </div>
 </div></section>
 
-<section class="band" id="credits" style="padding-top:0"><div class="wrap grid2">
-  <div><h2>資料來源</h2><p class="note">查詢日期 2026/12/10。</p><ul class="small"><li><b>競品網頁</b>：永信、ETSGO、巨匠（2 頁）、雄獅、可樂、山富、加利利、鳳凰紐航專頁、ETSGO 奇遇紐西蘭、旅遊家、東南部落格（使用者提供的 12 個網址）</li><li><b>2027 團費</b>：artisan.com.tw、etsgo.com.tw、andatravel.com.tw（查詢當時網頁顯示價格）</li><li><b>台灣假期</b>：104 職場力、ETtoday、工商時報轉述人事行政總處 116 年辦公日曆表；正式以 dgpa.gov.tw 為準</li><li><b>學期</b>：教育部各級學校學生學年學期假期辦法；台師大 115 學年度行事曆</li><li><b>航班</b>：AeroRoutes（NZ 2027 年 9–10 月台北線班表）；Kayak 航線頁（票價區間、國內線票價與飛行時間）</li><li><b>景點價格</b>：hobbitontours.com、bookme.co.nz（Te Puia）、polynesianspa.co.nz、treewalk.co.nz、christchurchattractions.nz、darkskyproject.co.nz、realnz.com、skyline.co.nz、hermitage.co.nz</li><li><b>包車與住宿</b>：newzealand.com 業者刊登頁、Expedia、Booking.com、queenstownnz.co.nz（只有參考價，需實際詢價）</li><li><b>入境</b>：immigration.govt.nz（NZeTA、IVL）</li><li><b>氣候</b>：Wikipedia 各城市氣候表（引用 NIWA 1991–2020 平均值）</li><li><b>路況</b>：nzta.govt.nz（米佛公路雪崩季與雪鏈規定）</li></ul>
-  <h3 style="margin:18px 0 6px">出發前需再確認</h3><ul class="small"><li>2027 年 8 月紐航實際班次日與票價（目前用 Kayak 常見價上緣估）</li><li>Skycouch、包車、各城市 2027/8 房價：需實際詢價</li><li>Dark Sky 室內體驗 2027 年價格、塔斯曼冰河船冬季是否開航</li><li>恩斯洛號是否有冬季停航維修、哈比屯球車費用</li></ul></div>
-  <div><h2>圖片出處</h2><p class="note">照片全部來自 Wikimedia Commons，依各授權條款標示作者；部分照片經縮圖處理。</p><ul class="small"><li>米佛峽灣與麥特峰：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_12.jpg">Wikimedia Commons</a></li><li>米佛峽灣：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_14.jpg">Wikimedia Commons</a></li><li>哈比屯水車與雙拱橋：Tom Hall，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Hobbiton_mill_and_double-arched_bridge.jpg">Wikimedia Commons</a></li><li>哈比屯的哈比洞：Jackie.lck (photos · photo sets)，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Hobbit_holes_reflected_in_water.jpg">Wikimedia Commons</a></li><li>蒂卡波好牧羊人教堂：Michal Klajban，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepherd,_Lake_Tekapo,_New_Zealand_03.jpg">Wikimedia Commons</a></li><li>蒂卡波星空與好牧羊人教堂：Sky_xe，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Church_of_good_Shepherd,_lake_Tekapo,_stargazing_view_5.jpg">Wikimedia Commons</a></li><li>庫克山國家公園胡克河谷：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Valley_of_Hooker_River_02.jpg">Wikimedia Commons</a></li><li>普卡基湖：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Lake_Pukaki_24.jpg">Wikimedia Commons</a></li><li>皇后鎮灣與瓦卡蒂普湖：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Queenstown_Bay_Lake_Wakatipu_01.jpg">Wikimedia Commons</a></li><li>從皇后鎮纜車山頂看瓦卡蒂普湖：Avenue，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Lake_Wakatipu_from_Queenstown_gondola.jpg">Wikimedia Commons</a></li><li>恩斯洛號蒸汽船：Eusebius，<a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Le_TSS_Earnslaw.jpg">Wikimedia Commons</a></li><li>Pōhutu 間歇泉：Pseudopanax at English Wikipedia，<a href="https://commons.wikimedia.org/wiki/File:Pohutu_Geyser_erupting.jpg">Public domain</a>，<a href="https://commons.wikimedia.org/wiki/File:Pohutu_Geyser_erupting.jpg">Wikimedia Commons</a></li><li>羅托魯瓦紅木林樹頂步道：Panamitsu，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Redwoods_Forest_Rotorua_12.jpg">Wikimedia Commons</a></li><li>從 Devonport 看奧克蘭天際線：DXR，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Auckland_Skyline_as_seen_from_Devonport_20100128_3.jpg">Wikimedia Commons</a></li><li>紐西蘭底圖：NordNordWest，CC BY-SA 3.0，<a href="https://commons.wikimedia.org/wiki/File:New_Zealand_location_map.svg">Wikimedia Commons</a>（路線為本組繪製）</li></ul></div>
+<section class="steps" id="join"><div class="wrap">
+  <p class="eyebrow">How to join</p>
+  <h2 class="h2 rv">三步，帶全家出發</h2>
+  <div class="stp">
+    <div class="rv"><h3>旅展現場登記</h3><p>到同行家旅攤位試躺 Skycouch 體驗區，前 10 個家庭享早鳥價。</p></div>
+    <div class="rv" style="transition-delay:.1s"><h3>行前說明會</h3><p>出發前說明每日行程、穿搭與入境準備，全家一起確認細節。</p></div>
+    <div class="rv" style="transition-delay:.2s"><h3>8/17 出發</h3><p>桃園機場集合，傍晚搭紐西蘭航空直飛奧克蘭。</p></div>
+  </div>
 </div></section>
 
-<footer class="band"><p>同行家旅（暫定）｜遊程設計與行銷 課堂提案｜本頁為課堂作業，非實際銷售商品</p></footer>
-</body></html>
+<section class="faq" id="faq"><div class="wrap">
+  <p class="eyebrow">FAQ</p><h2 class="h2">出發前，你可能想問</h2>
+  <details class='rv'><summary>8 月去紐西蘭會不會很冷？</summary><p>8 月是紐西蘭的冬天。奧克蘭白天平均約 15°C；南島蒂卡波清晨平均約 -1°C。行程以溫泉、室內與短程步道為主，帶羽絨外套、發熱衣、手套和毛帽就夠了。（氣溫為 NIWA 1991–2020 平均值）</p></details><details class='rv'><summary>米佛峽灣遇到壞天氣怎麼辦？</summary><p>第 9、10 天可以互換，哪天天晴就先飛。小飛機因天候取消時，依 RealNZ 規定改期或退款，當天改去 Arrowtown 老街。</p></details><details class='rv'><summary>為什麼不坐巴士玩南島？</summary><p>冬天的米佛公路是雪崩季，也可能要求攜帶雪鏈（NZTA）。我們把長距離改成國內線和小飛機，包車每段約 2 小時內，中途會停車休息。</p></details><details class='rv'><summary>家族包團和一般大團差在哪裡？</summary><p>一般大團多是 15–25 人。家族包團全程只有你們一家人，一台車、一位司機導遊，出發時間和停留長短都跟著你們的步調走。</p></details><details class='rv'><summary>什麼是 Skycouch？</summary><p>紐西蘭航空經濟艙的特色座位：一排 3 個座位的腳踏板升起後，變成一張可以躺的平面。去程含 1 排，全家可以輪流躺下睡。</p></details><details class='rv'><summary>需要辦簽證嗎？</summary><p>持台灣護照觀光，需在出發前申請 NZeTA 電子旅行授權並繳交觀光保育稅 IVL，團費已包含。實際規定以紐西蘭移民署（immigration.govt.nz）公告為準。</p></details><details class='rv'><summary>價格會變動嗎？</summary><p>目前價格是依 2026/12/10 查詢的機票、住宿與門票估算。機位與房間尚未實際預訂，最終價格以出發前確認為準。</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <p class="brand">同行家旅</p>
+  <p class="slogan">走慢一點，一起走遠一點。</p>
+  <p>本網頁為「遊程設計與行銷」課堂提案作品，品牌名稱為暫定，非實際銷售商品。</p>
+  <details><summary>資料來源</summary><p>查詢日期 2026/12/10。</p><ul><li><b>台灣假期</b>：104 職場力、ETtoday、工商時報轉述人事行政總處 116 年辦公日曆表；正式以 dgpa.gov.tw 為準</li><li><b>學期</b>：教育部各級學校學生學年學期假期辦法；台師大 115 學年度行事曆</li><li><b>航班</b>：AeroRoutes（NZ 2027 年 9–10 月台北線班表）；Kayak 航線頁（票價區間、國內線票價與飛行時間）</li><li><b>景點價格</b>：hobbitontours.com、bookme.co.nz（Te Puia）、polynesianspa.co.nz、treewalk.co.nz、christchurchattractions.nz、darkskyproject.co.nz、realnz.com、skyline.co.nz、hermitage.co.nz</li><li><b>包車與住宿</b>：newzealand.com 業者刊登頁、Expedia、Booking.com、queenstownnz.co.nz（只有參考價，需實際詢價）</li><li><b>入境</b>：immigration.govt.nz（NZeTA、IVL）</li><li><b>氣候</b>：Wikipedia 各城市氣候表（引用 NIWA 1991–2020 平均值）</li><li><b>路況</b>：nzta.govt.nz（米佛公路雪崩季與雪鏈規定）</li></ul><p>需出發前再確認：</p><ul><li>2027 年 8 月紐航實際班次日與票價（目前用 Kayak 常見價上緣估）</li><li>Skycouch、包車、各城市 2027/8 房價：需實際詢價</li><li>Dark Sky 室內體驗 2027 年價格、塔斯曼冰河船冬季是否開航</li><li>恩斯洛號是否有冬季停航維修、哈比屯球車費用</li></ul></details>
+  <details><summary>圖片出處</summary><p>照片全部來自 Wikimedia Commons，依各授權條款標示作者；已縮圖、裁切。</p><ul><li>從 Devonport 看奧克蘭天際線：DXR，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Auckland_Skyline_as_seen_from_Devonport_20100128_3.jpg">Wikimedia Commons</a></li><li>蒂卡波好牧羊人教堂：Michal Klajban，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Church_of_the_Good_Shepherd,_Lake_Tekapo,_New_Zealand_03.jpg">Wikimedia Commons</a></li><li>恩斯洛號蒸汽船：Eusebius，<a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Le_TSS_Earnslaw.jpg">Wikimedia Commons</a></li><li>從皇后鎮纜車山頂看瓦卡蒂普湖：Avenue，<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Lake_Wakatipu_from_Queenstown_gondola.jpg">Wikimedia Commons</a></li><li>哈比屯的哈比洞：Jackie.lck (photos · photo sets)，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Hobbit_holes_reflected_in_water.jpg">Wikimedia Commons</a></li><li>哈比屯水車與雙拱橋：Tom Hall，<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Hobbiton_mill_and_double-arched_bridge.jpg">Wikimedia Commons</a></li><li>庫克山國家公園胡克河谷：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Valley_of_Hooker_River_02.jpg">Wikimedia Commons</a></li><li>米佛峽灣與麥特峰：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_12.jpg">Wikimedia Commons</a></li><li>米佛峽灣：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_14.jpg">Wikimedia Commons</a></li><li>Pōhutu 間歇泉：Pseudopanax at English Wikipedia，<a href="https://commons.wikimedia.org/wiki/File:Pohutu_Geyser_erupting.jpg">Public domain</a>，<a href="https://commons.wikimedia.org/wiki/File:Pohutu_Geyser_erupting.jpg">Wikimedia Commons</a></li><li>普卡基湖：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Lake_Pukaki_24.jpg">Wikimedia Commons</a></li><li>皇后鎮灣與瓦卡蒂普湖：Krzysztof Golik，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Queenstown_Bay_Lake_Wakatipu_01.jpg">Wikimedia Commons</a></li><li>羅托魯瓦紅木林樹頂步道：Panamitsu，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Redwoods_Forest_Rotorua_12.jpg">Wikimedia Commons</a></li><li>蒂卡波星空與好牧羊人教堂：Sky_xe，<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>，<a href="https://commons.wikimedia.org/wiki/File:Church_of_good_Shepherd,_lake_Tekapo,_stargazing_view_5.jpg">Wikimedia Commons</a></li><li>紐西蘭底圖：NordNordWest，CC BY-SA 3.0，<a href="https://commons.wikimedia.org/wiki/File:New_Zealand_location_map.svg">Wikimedia Commons</a>（本組重新上色並繪製路線）</li></ul></details>
+</div></footer>
+
+<div class="buybar" id="buybar"><span class="hide-s">紐西蘭南北島 12 日・2027/8/17</span><span>每人 <b>NT$176,900</b></span><a href="#price">看價格</a></div>
+
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+/* 倒數 */
+const dep = new Date('2027-08-17T18:35:00+08:00');
+$('#days').textContent = Math.max(0, Math.ceil((dep - new Date()) / 864e5));
+/* 主視覺輪播 */
+const slides = $$('.slide'); let si = 0;
+if (!RM) setInterval(() => { slides[si].classList.remove('on'); si = (si + 1) % slides.length; slides[si].classList.add('on'); $('#cap').textContent = slides[si].dataset.cap; }, 6500);
+/* 登機證跟著滑鼠微微傾斜 */
+const pass = $('#pass');
+if (pass && !RM) addEventListener('mousemove', e => { const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5; pass.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`; });
+/* 進場動畫 */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+$$('.rv').forEach(el => io.observe(el));
+/* 數字跳動 */
+const nio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; nio.disconnect();
+  $$('#nums b').forEach(b => { const n = +b.dataset.n, t0 = performance.now(), d = RM ? 1 : 1400;
+    const f = t => { const p = Math.min(1, (t - t0) / d); b.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }); }), { threshold: .4 });
+nio.observe($('#nums'));
+/* 天候翻牌（觸控點擊） */
+$$('.flip').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+/* 頂部列與底部購買列 */
+const topEl = $('#topbar'), bar = $('#buybar');
+/* ---------- 捲動地圖 ---------- */
+const P = {"AKL": [805.5, 133.9], "HOB": [889.1, 243.9], "ROT": [940.9, 274.4], "CHC": [611.8, 861.7], "TEK": [416.4, 912.9], "MTC": [381.8, 884.0], "ZQN": [250.9, 1025.1], "MIL": [184.5, 985.9]};
+const NAMES = {AKL:'奧克蘭',HOB:'哈比屯',ROT:'羅托魯瓦',CHC:'基督城',TEK:'蒂卡波',MTC:'庫克山',ZQN:'皇后鎮',MIL:'米佛峽灣'};
+const LABEL = {AKL:[-150,-22],HOB:[-140,10],ROT:[26,-14],CHC:[26,10],TEK:[18,44],MTC:[-130,-24],ZQN:[22,40],MIL:[-150,-24]};
+const pt = k => P[k].join(' ');
+const SEG = [ // [類型, 路徑片段]
+  ['d', `M${pt('AKL')} L${pt('HOB')}`], ['d', `M${pt('HOB')} L${pt('ROT')}`],
+  ['f', `M${pt('ROT')} Q1080 560 ${pt('CHC')}`], ['d', `M${pt('CHC')} L${pt('TEK')}`], ['d', `M${pt('TEK')} L${pt('MTC')}`],
+  ['d', `M${pt('MTC')} L${pt('ZQN')}`], ['f', `M${pt('ZQN')} L${pt('MIL')}`], ['f', `M${pt('MIL')} Q240 1080 ${pt('ZQN')}`],
+  ['f', `M${pt('ZQN')} Q230 520 ${pt('AKL')}`]];
+const full = SEG.map((s, i) => i ? s[1].replace(/^M[^LQ]+/, '') : s[1]).join(' ');
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, at, parent) => { const el = document.createElementNS(NS, tag); for (const k in at) el.setAttribute(k, at[k]); parent && parent.appendChild(el); return el; };
+$('#ghost').setAttribute('d', full);
+const mpath = $('#mpath'); mpath.setAttribute('d', full);
+const route = $('#route');
+SEG.forEach(([t, d]) => mk('path', t === 'd' ? {d, fill:'none', stroke:'#d0643f', 'stroke-width':9, 'stroke-linecap':'round'} : {d, fill:'none', stroke:'#8fc6d4', 'stroke-width':6, 'stroke-dasharray':'16 12', 'stroke-linecap':'round'}, route));
+const pins = $('#pins');
+const pinEl = {};
+for (const k in P) { const g = mk('g', {class:'pin'}, pins); mk('circle', {cx:P[k][0], cy:P[k][1], r:9}, g); const tx = mk('text', {x:P[k][0] + LABEL[k][0], y:P[k][1] + LABEL[k][1]}, g); tx.textContent = NAMES[k]; pinEl[k] = g; }
+const TOTAL = mpath.getTotalLength();
+// 每個停靠點（第 i 段結束）的累積長度
+const cum = [0]; { let acc = 0; SEG.forEach(s => { const p = mk('path', {d:s[1]}); acc += p.getTotalLength(); cum.push(acc); }); }
+const segEnd = ['AKL','HOB','ROT','CHC','TEK','MTC','ZQN','MIL','ZQN','AKL'];
+mpath.setAttribute('stroke-dasharray', TOTAL); mpath.setAttribute('stroke-dashoffset', TOTAL);
+const marker = $('#marker');
+const chs = $$('.ch');
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+let lastDay = 0;
+function updateMap() {
+  const vh = innerHeight, line = vh * (innerWidth < 860 ? .72 : .6);
+  let i = -1;
+  chs.forEach((c, k) => { if (c.getBoundingClientRect().top < line) i = k; });
+  let len = 0;
+  if (i >= 0) {
+    const c = chs[i], r = c.getBoundingClientRect();
+    const t = Math.min(1, Math.max(0, (line - r.top) / (r.height * .55)));
+    const from = i ? cum[+chs[i - 1].dataset.stop] : 0, to = cum[+c.dataset.stop];
+    len = from + (to - from) * ease(t);
+    if (lastDay !== i + 1) { lastDay = i + 1; $('#daytag').firstChild.nodeValue = 'DAY ' + String(i + 1).padStart(2, '0'); $('#dayplace').textContent = c.dataset.place; }
+  }
+  mpath.setAttribute('stroke-dashoffset', TOTAL - len);
+  const p = mpath.getPointAtLength(Math.max(.01, len)); marker.setAttribute('transform', `translate(${p.x} ${p.y})`);
+  for (const k in pinEl) { const reached = segEnd.some((n, j) => n === k && cum[j] <= len + 1); pinEl[k].classList.toggle('on', reached); }
+}
+/* ---------- 心動時刻橫向捲動 ---------- */
+const reel = $('#moments'), track = $('#track');
+function sizeReel() {
+  const flat = RM || innerWidth < 760;
+  reel.classList.toggle('static', flat);
+  reel.style.height = flat ? '' : (track.scrollWidth - innerWidth + innerHeight * 1.05) + 'px';
+  if (flat) track.style.transform = '';
+}
+function updateReel() {
+  if (reel.classList.contains('static')) return;
+  const r = reel.getBoundingClientRect(), max = track.scrollWidth - innerWidth;
+  const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  track.style.transform = `translateX(${-p * max}px)`;
+}
+/* ---------- 星空 ---------- */
+const cv = $('#sky'), cx = cv.getContext('2d'); let stars = [], skyOn = false;
+function sizeSky() { const dpr = Math.min(2, devicePixelRatio || 1); cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  stars = Array.from({length: Math.round(cv.clientWidth * cv.clientHeight / 2600)}, () => ({x: Math.random() * cv.clientWidth, y: Math.random() * cv.clientHeight, r: Math.random() * 1.4 + .2, p: Math.random() * 6.28, s: Math.random() * .02 + .005})); }
+let shoot = null;
+function drawSky() {
+  if (!skyOn) return;
+  cx.clearRect(0, 0, cv.clientWidth, cv.clientHeight);
+  for (const s of stars) { s.p += s.s; cx.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p)); cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.28); cx.fillStyle = '#fff'; cx.fill(); }
+  if (!shoot && Math.random() < .006) shoot = {x: Math.random() * cv.clientWidth * .7, y: Math.random() * cv.clientHeight * .4, l: 0};
+  if (shoot) { shoot.l += 14; cx.globalAlpha = 1 - shoot.l / 420; const g = cx.createLinearGradient(shoot.x + shoot.l, shoot.y + shoot.l * .45, shoot.x + shoot.l - 120, shoot.y + shoot.l * .45 - 54);
+    g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); cx.strokeStyle = g; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(shoot.x + shoot.l, shoot.y + shoot.l * .45); cx.lineTo(shoot.x + shoot.l - 120, shoot.y + shoot.l * .45 - 54); cx.stroke(); if (shoot.l > 420) shoot = null; }
+  cx.globalAlpha = 1;
+  if (!RM) requestAnimationFrame(drawSky);
+}
+new IntersectionObserver(es => es.forEach(e => { skyOn = e.isIntersecting; if (skyOn) drawSky(); })).observe($('#night'));
+/* ---------- 共用捲動 ---------- */
+let ticking = false;
+function onScroll() {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    ticking = false;
+    topEl.classList.toggle('solid', scrollY > innerHeight * .7);
+    const pr = $('#price').getBoundingClientRect();
+    bar.classList.toggle('show', scrollY > innerHeight * 1.1 && !(pr.top < innerHeight && pr.bottom > 0));
+    updateMap(); updateReel();
+    const nb = $('#night').getBoundingClientRect(); if (!RM) $('#nightbg').style.transform = `scale(1.1) translateY(${(nb.top / innerHeight) * -40}px)`;
+  });
+}
+function onResize() { sizeReel(); sizeSky(); onScroll(); }
+addEventListener('scroll', onScroll, {passive: true});
+addEventListener('resize', onResize);
+addEventListener('load', onResize);
+onResize();
+</script>
+</body>
+</html>
