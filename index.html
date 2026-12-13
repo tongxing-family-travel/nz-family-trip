@@ -200,20 +200,20 @@ section{position:relative}
 .dpill.act,.dpill:hover{background:var(--clay);border-color:var(--clay);color:#fff}
 .dpill.act b{color:#fff}
 .jgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:12px max(5vw,18px) 0;max-width:1400px;margin:0 auto}
-.mapcol{position:sticky;top:64px;height:calc(100svh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.maptoggle{display:none}
-.mapbox{position:relative;width:100%;max-height:86svh;aspect-ratio:1200/1250}
-.mapbox svg{width:100%;height:100%;overflow:visible}
+.mapcol{position:sticky;top:64px;height:calc(100svh - 64px);display:flex;align-items:center;justify-content:center}
+.maptoggle,.daymini{display:none}
+.mapbox{position:relative;width:min(100%,calc(82svh * 1200 / 1250));aspect-ratio:1200/1250}
+.mapbox svg{display:block;width:100%;height:100%;overflow:visible}
 .daytag{position:absolute;right:0;bottom:5%;text-align:right;font:900 clamp(36px,4.5vw,66px)/1 var(--serif);color:#fff;pointer-events:none}
 .daytag small{display:block;font:500 14.5px/1.5 var(--sans);color:var(--glacier);letter-spacing:.05em;margin-top:6px}
 .daytag .of{font-size:.42em;color:#7f9aa0;margin-left:5px}
 .pin circle{fill:#10232b;stroke:#c9d9d9;stroke-width:3;transition:all .35s}
 .pin text{fill:#9fb5b8;font:700 34px var(--sans);transition:fill .35s;paint-order:stroke;stroke:#10232b;stroke-width:6px}
-.pin.on circle{fill:var(--clay);stroke:#fff;r:13}
+.pin.on circle{fill:var(--clay);stroke:#fff;stroke-width:5}
 .pin.on text{fill:#fff}
 .marker{filter:drop-shadow(0 0 14px rgba(255,190,140,.9))}
-.marker .halo{animation:mPulse 2s ease-out infinite}
-@keyframes mPulse{0%{r:18;opacity:.65}100%{r:38;opacity:0}}
+.marker .halo{transform-origin:0 0;animation:mPulse 2s ease-out infinite}
+@keyframes mPulse{0%{transform:scale(1);opacity:.62}100%{transform:scale(2.15);opacity:0}}
 .chs{padding:6vh 0 22vh}
 .ch{background:#162f38;border:1px solid rgba(143,198,212,.14);border-radius:20px;overflow:hidden;margin:0 0 16vh;box-shadow:0 20px 50px rgba(0,0,0,.25);scroll-margin-top:110px}
 .ch figure{margin:0;aspect-ratio:16/10;overflow:hidden;position:relative}
@@ -245,18 +245,20 @@ section{position:relative}
 .stay{font-size:13.5px!important;color:#a5bfc3!important;margin:0!important}
 .stay strong{color:var(--gold);margin-right:8px;font-weight:700}
 
-/* 手機版捲動地圖最佳化（實心底色不透字＋精巧可收合） */
+/* 手機版捲動地圖最佳化（實心底色不透字＋充足寬高＋收合同步顯示當日資訊） */
 @media(max-width:860px){
   .jgrid{grid-template-columns:1fr;gap:0;padding-top:0}
-  .mapcol{top:52px;height:30svh;z-index:20;background:var(--deep);border-bottom:1px solid rgba(143,198,212,.22);box-shadow:0 12px 24px rgba(8,18,24,.45);padding:8px 0 10px;transition:height .28s ease}
-  .mapcol.mini{height:54px;padding:6px 0}
+  .mapcol{top:50px;height:42svh;min-height:270px;max-height:390px;z-index:20;background:var(--deep);border-bottom:1px solid rgba(143,198,212,.22);box-shadow:0 12px 24px rgba(8,18,24,.45);padding:8px 12px;display:flex;flex-direction:row;align-items:center;justify-content:center;transition:height .25s ease}
+  .mapcol.mini{height:50px;min-height:50px;padding:6px 14px;justify-content:space-between}
   .mapcol.mini .mapbox{display:none}
-  .maptoggle{display:inline-flex;align-items:center;gap:6px;position:absolute;left:0;top:9px;z-index:5;border:1px solid rgba(143,198,212,.45);background:rgba(16,35,43,.95);color:#eef3f2;border-radius:999px;padding:6px 12px;font:700 12.5px var(--sans);cursor:pointer}
-  .mapbox{height:100%;width:auto;max-height:none}
-  .daytag{font-size:24px;bottom:6%;right:2px;text-shadow:0 2px 10px rgba(8,18,24,.85)}
+  .mapcol.mini .daymini{display:block;font:700 13px/1.2 var(--sans);color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:64vw}
+  .maptoggle{display:inline-flex;align-items:center;gap:6px;position:absolute;left:12px;top:10px;z-index:5;border:1px solid rgba(143,198,212,.45);background:rgba(16,35,43,.95);color:#eef3f2;border-radius:999px;padding:6px 12px;font:700 12.5px var(--sans);cursor:pointer}
+  .mapcol.mini .maptoggle{position:static;flex:none}
+  .mapbox{width:min(88vw,calc(42svh * 0.92));max-width:360px;height:auto;max-height:100%;aspect-ratio:1200/1250}
+  .daytag{font-size:24px;bottom:4%;right:6px;text-shadow:0 2px 10px rgba(8,18,24,.85)}
   .daytag small{font-size:11.5px;margin-top:2px}
   .chs{padding:16px 0 10vh}
-  .ch{margin-bottom:24px;scroll-margin-top:36svh}
+  .ch{margin-bottom:24px;scroll-margin-top:calc(42svh + 62px)}
   .chb{padding:16px 18px 20px}
 }
 
@@ -382,14 +384,8 @@ section{position:relative}
 .bar{position:relative;height:10px;background:#e6ddd1;border-radius:5px}
 .bar i{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#7fb6cc,#e8a77b);left:calc((var(--lo) + 5) / 25 * 100%);width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
 .climate.in .bar i{width:calc((var(--hi) - var(--lo)) / 25 * 100%)}
-.pack-hd{margin:18px 0 10px;font-size:13px;font-weight:700;color:var(--clay2);letter-spacing:.04em}
-.pack{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.pack li{margin:0}
-.pitem{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #dfd3c4;border-radius:999px;padding:6px 14px;font-size:14px;color:var(--ink);transition:all .2s}
-.pitem:hover{border-color:var(--clay)}
-.pitem.ck{background:#e7efe5;border-color:#7d9b76;color:#2f472b;text-decoration:line-through}
-.pitem::before{content:"○";font-size:12px;color:var(--clay)}
-.pitem.ck::before{content:"✓";font-weight:900;color:#2f472b}
+.pack{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:18px 0 0;padding:0}
+.pack li{background:#fff;border:1px solid #e2d8cc;border-radius:999px;padding:6px 16px;font-size:15px}
 @media(max-width:860px){.climate{grid-template-columns:1fr;gap:28px}.clist li{grid-template-columns:4.5em 1fr 7.2em}}
 
 /* ---------- 價格與早鳥互動試算 ---------- */
@@ -496,6 +492,8 @@ footer a{color:#ffb48a}
 .totop{all:unset;cursor:pointer;position:fixed;right:18px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:54;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--gold);border:1px solid rgba(255,217,184,.35);box-shadow:0 10px 24px rgba(0,0,0,.28);font-size:18px;opacity:0;pointer-events:none;transform:translateY(14px);transition:all .28s}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 .totop:hover{background:var(--clay);color:#fff}
+@media(max-width:600px){.totop{bottom:calc(80px + env(safe-area-inset-bottom));right:14px;width:40px;height:40px}}
+@media(max-width:560px){.lb-btn{width:38px;height:38px;font-size:20px}.lb-prev{left:8px}.lb-next{right:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero h1 .w,.hero .sub,.hero-meta,.pass,.mpass{opacity:1!important;transform:none!important}.slide img{transform:none!important}}
 </style>
 </head>
@@ -639,6 +637,7 @@ footer a{color:#ffb48a}
   <div class="jgrid">
     <div class="mapcol" id="mapcol">
       <button type="button" class="maptoggle" id="maptoggle" aria-expanded="true">收合地圖</button>
+      <span class="daymini" id="daymini">DAY 01 / 12 · 桃園 → 奧克蘭</span>
       <div class="mapbox" id="mapbox">
         <div class="daytag" id="daytag">DAY 01<span class="of">/ 12</span><small id="dayplace">桃園 → 奧克蘭</small></div>
         <svg viewBox="0 0 1200 1250" role="img" aria-label="紐西蘭南北島動態路線地圖">
@@ -648,9 +647,12 @@ footer a{color:#ffb48a}
           <g id="route" mask="url(#reveal)"></g>
           <g id="pins"></g>
           <g id="marker" class="marker">
-            <circle class="halo" r="22" fill="rgba(255,190,140,.45)"/>
-            <circle id="mcore" r="16" fill="#10232b" stroke="#ffd9b8" stroke-width="4"/>
-            <text id="micon" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#ffd9b8">🚐</text>
+            <circle class="halo" r="26" fill="rgba(255,190,140,.42)"/>
+            <circle id="mcore" r="24" fill="#10232b" stroke="#ffd9b8" stroke-width="4.5"/>
+            <g id="mrot">
+              <path id="mplane" d="M15 0 L4 -3.2 L-5 -14 L-9 -14 L-4.5 -3 L-11 -2.2 L-14.5 -6.5 L-17 -6.5 L-14.8 0 L-17 6.5 L-14.5 6.5 L-11 2.2 L-4.5 3 L-9 14 L-5 14 L4 3.2 Z" fill="#8fc6d4" style="display:none"/>
+              <path id="mdrive" d="M13 0 L-10 -10.5 L-5.5 0 L-10 10.5 Z" fill="#ffd9b8"/>
+            </g>
           </g>
         </svg>
       </div>
@@ -925,7 +927,7 @@ footer a{color:#ffb48a}
       <div class="tnode"><span class="tdot">01</span><div><b>08:30–09:00</b><strong>從容早餐出發</strong><small>不摸黑集合排隊</small></div></div>
       <div class="tnode"><span class="tdot">02</span><div><b>10:00–12:00</b><strong>上午核心景點</strong><small>單段車程多在 2 hr 內</small></div></div>
       <div class="tnode"><span class="tdot">03</span><div><b>12:30–14:00</b><strong>輕鬆特色午餐</strong><small>西式與亞洲熱食交替</small></div></div>
-      <div class="tnode"><span class="tdot">04</span><div><b>14:30–17:00</b><strong>留白休息／分流</strong><small>回房歇息或加碼探索</small></div></div>
+      <div class="tnode"><span class="tdot">04</span><div><b>14:30–17:00</b><strong>空檔休息／分流</strong><small>回房歇息或加碼探索</small></div></div>
       <div class="tnode"><span class="tdot">05</span><div><b>18:00–20:00</b><strong>招牌晚餐會合</strong><small>全家開桌分享見聞</small></div></div>
     </div>
   </div>
@@ -936,7 +938,7 @@ footer a{color:#ffb48a}
         <figure class="apic"><img src="img/lindis.jpg" alt="林迪斯隘口公路（Lindis Pass）" loading="lazy"><figcaption><b>車型與中文支援</b><span>專屬高頂寬體商務車＋24H 支援</span></figcaption></figure>
         <div class="apbody">
           <p class="aplead">老中少三代＋冬天大行李坐得寬敞，遇到任何狀況都有中文窗口即時接手。</p>
-          <div class="aitems"><div class="aitem"><h4>專屬高頂寬體商務車</h4><p>北島（D2–D5）與南島（D5–D11）皆採用 Mercedes Sprinter 或 Toyota Hiace 同級寬體商務車，充裕容納全家、專屬司導與大件冬季行李。</p></div><div class="aitem"><h4>台灣端 24H 中文線上管家</h4><p>當地配專業司機導遊照料路況與動線，同時由台灣端提供 24 小時中文線上管家隨時連線支援（點餐溝通、醫療翻譯、行程微調即時處理）。</p></div><div class="aitem"><h4>可選配全程華語司導</h4><p>若希望車上全程由華語司機導遊深度講解，可於報名時加購升級（依 8 月檔期實際詢價）。</p></div><div class="aitem"><h4>機場動線與市中心串聯</h4><p>D5 基督城入住市中心教堂廣場步行直達復古電車與市集；D11 下機直接入住航廈旁 Pullman 享 Te Kaahu 晚宴，免塞車早起。</p></div></div>
+          <div class="aitems"><div class="aitem"><h4>專屬高頂寬體商務車</h4><p>北島（D2–D5）與南島（D5–D11）皆採用 Mercedes Sprinter 或 Toyota Hiace 同級寬體商務車，充裕容納全家、專屬司導與大件冬季行李。</p></div><div class="aitem"><h4>台灣端 24H 中文線上管家</h4><p>當地配專業司機導遊照料路況與動線，同時由台灣端提供 24 小時中文線上管家隨時連線支援（點餐溝通、醫療翻譯、行程微調即時處理）。</p></div><div class="aitem"><h4>可選配全程華語司機導遊</h4><p>若希望車上全程由華語司機導遊深度講解，可於報名時加購升級（依 8 月檔期實際詢價）。</p></div><div class="aitem"><h4>機場動線與市中心串聯</h4><p>D5 基督城入住市中心教堂廣場步行直達復古電車與市集；D11 下機直接入住航廈旁 Pullman 享 Te Kaahu 晚宴，免塞車早起。</p></div></div>
         </div>
       </div>
     </div><div class="apanel" data-as="safety" role="tabpanel">
@@ -1000,15 +1002,14 @@ footer a{color:#ffb48a}
       <p class="eyebrow">August in New Zealand</p>
       <h2 class="h2" style="font-size:clamp(26px,3.4vw,42px)">8 月的紐西蘭，<br>是適合泡溫泉的清透冬天。</h2>
       <p class="lead">躲開台灣 8 月酷暑與 7 月紐西蘭學校冬假。北島溫和舒適，南島雪山清透、清晨可達零下；我們行前寄送洋蔥式穿衣指南，車上常備熱水與暖暖包。</p>
-      <p class="pack-hd">行前互動打包清單（點擊勾選）：<span id="packProg">0 / 7</span> 已備妥</p>
-      <ul class="pack" id="packList">
-        <li><button type="button" class="pitem">羽絨外套</button></li>
-        <li><button type="button" class="pitem">發熱衣</button></li>
-        <li><button type="button" class="pitem">手套、毛帽</button></li>
-        <li><button type="button" class="pitem">防滑好走的鞋</button></li>
-        <li><button type="button" class="pitem">泳衣（湖畔溫泉用）</button></li>
-        <li><button type="button" class="pitem">常備藥與英文處方</button></li>
-        <li><button type="button" class="pitem">墨鏡、高係數防曬</button></li>
+      <ul class="pack">
+        <li>羽絨外套</li>
+        <li>發熱衣</li>
+        <li>手套、毛帽</li>
+        <li>防滑好走的鞋</li>
+        <li>泳衣（湖畔溫泉用）</li>
+        <li>常備藥與英文處方</li>
+        <li>墨鏡、高係數防曬</li>
       </ul>
     </div>
     <div><ul class="clist"><li><span class="cn">奧克蘭</span><span class="bar"><i style="--lo:8.3;--hi:15.2"></i></span><span class="cv">8.3° ～ 15.2°C</span></li><li><span class="cn">羅托魯瓦</span><span class="bar"><i style="--lo:4.1;--hi:12.8"></i></span><span class="cv">4.1° ～ 12.8°C</span></li><li><span class="cn">蒂卡波</span><span class="bar"><i style="--lo:-1.2;--hi:8.8"></i></span><span class="cv">-1.2° ～ 8.8°C</span></li><li><span class="cn">皇后鎮</span><span class="bar"><i style="--lo:0.2;--hi:10.2"></i></span><span class="cv">0.2° ～ 10.2°C</span></li></ul><p style="font-size:13px;color:var(--mute);margin-top:10px">8 月平均低溫～高溫，NIWA 1991–2020 平均值（引自 Wikipedia）。</p></div>
@@ -1259,13 +1260,13 @@ const cum = [0]; { let acc = 0; SEG.forEach(s => { const p = mk('path', {d:s[1]}
 const segEnd = ['AKL','HOB','ROT','CHC','TEK','MTC','ZQN','MIL','ZQN','AKL'];
 mpath.setAttribute('stroke-dasharray', TOTAL);
 mpath.setAttribute('stroke-dashoffset', TOTAL);
-const marker = $('#marker'), micon = $('#micon'), mcore = $('#mcore');
+const marker = $('#marker'), mcore = $('#mcore'), mrot = $('#mrot'), mplane = $('#mplane'), mdrive = $('#mdrive'), mhalo = $('.marker .halo');
 const chs = $$('.ch'), dpills = $$('.dpill');
 const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 let lastDay = 0;
 
 function updateMap() {
-  const vh = innerHeight, line = vh * (innerWidth < 860 ? .66 : .58);
+  const vh = innerHeight, line = vh * (innerWidth < 860 ? .68 : .58);
   let i = -1;
   chs.forEach((c, k) => { if (c.getBoundingClientRect().top < line) i = k; });
   let len = 0;
@@ -1276,23 +1277,35 @@ function updateMap() {
     len = from + (to - from) * ease(t);
     if (lastDay !== i + 1) {
       lastDay = i + 1;
-      $('#daytag').firstChild.nodeValue = 'DAY ' + String(i + 1).padStart(2, '0');
+      const dStr = 'DAY ' + String(lastDay).padStart(2, '0');
+      $('#daytag').firstChild.nodeValue = dStr;
       $('#dayplace').textContent = c.dataset.place;
+      const dm = $('#daymini');
+      if (dm) dm.textContent = `${dStr} / 12 · ${c.dataset.place}`;
       dpills.forEach(dp => dp.classList.toggle('act', +dp.dataset.jump === lastDay));
     }
   }
   mpath.setAttribute('stroke-dashoffset', TOTAL - len);
-  const p = mpath.getPointAtLength(Math.max(.01, len));
-  marker.setAttribute('transform', `translate(${p.x} ${p.y})`);
-  // 依目前所在路段類型切換 ✈ 或 🚐
+  const lNow = Math.max(.01, len);
+  const p = mpath.getPointAtLength(lNow);
+  const pA = mpath.getPointAtLength(Math.max(0, lNow - 4));
+  const pB = mpath.getPointAtLength(Math.min(TOTAL, lNow + 4));
+  const ang = Math.atan2(pB.y - pA.y, pB.x - pA.x) * 180 / Math.PI;
+  marker.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+  mrot.setAttribute('transform', `rotate(${ang.toFixed(1)})`);
+  // 依目前所在路段類型切換向量飛機 / 向量導航箭頭與配色
   let segIdx = 0;
   for (let s = 0; s < SEG.length; s++) { if (len >= cum[s] && len <= cum[s + 1] + 1) { segIdx = s; break; } }
   const isFly = SEG[segIdx] && SEG[segIdx][0] === 'f' && len > 2;
-  micon.textContent = isFly ? '✈' : '🚐';
+  mplane.style.display = isFly ? '' : 'none';
+  mdrive.style.display = isFly ? 'none' : '';
   mcore.setAttribute('stroke', isFly ? '#8fc6d4' : '#ffd9b8');
+  if (mhalo) mhalo.setAttribute('fill', isFly ? 'rgba(143,198,212,.42)' : 'rgba(255,190,140,.42)');
   for (const k in pinEl) {
     const reached = segEnd.some((n, j) => n === k && cum[j] <= len + 1);
     pinEl[k].classList.toggle('on', reached);
+    const pc = pinEl[k].querySelector('circle');
+    if (pc) pc.setAttribute('r', reached ? '13' : '9');
   }
 }
 
@@ -1440,15 +1453,7 @@ $('#splitApplyBtn').addEventListener('click', () => {
   setModal(true, 'early', '我的分流試選：' + $('#splitText').textContent);
 });
 
-/* 15. 互動行前打包清單 */
-const pBtns = $$('#packList .pitem');
-pBtns.forEach(b => b.addEventListener('click', () => {
-  b.classList.toggle('ck');
-  const done = $$('#packList .pitem.ck').length;
-  $('#packProg').textContent = `${done} / ${pBtns.length}`;
-}));
-
-/* 16. 卡片聚光微光（僅滑鼠裝置） */
+/* 15. 卡片聚光微光（僅滑鼠裝置） */
 if (!RM && matchMedia('(hover:hover)').matches) {
   $$('.glow, .lcard').forEach(el => {
     el.classList.add('glow');
